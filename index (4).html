@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>喵喵勇士｜魔法披薩店</title>
+<style>
+:root{--ink:#362c42;--cream:#fff5df;--green:#184f46;--gold:#f7bc57;--red:#b84942;--paper:#fffaf0}*{box-sizing:border-box}body{margin:0;background:#132d30;color:var(--ink);font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}button:disabled{opacity:.43;cursor:not-allowed}button:focus-visible{outline:3px solid #ffcf69}button:not(:disabled):active{transform:translateY(2px)}.app{max-width:1180px;margin:auto;padding:14px}.header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px;color:#fff6db}.brand{display:flex;gap:11px;align-items:center}.logo{font-size:36px;background:#f2bf69;border:3px solid #fff0c2;border-radius:15px;width:59px;height:59px;display:grid;place-items:center}.brand h1{font-size:22px;margin:0;letter-spacing:2px}.brand small{color:#a8d0bd;font-size:12px}.resources{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.pill{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#ffffff12;border:1px solid #ffffff25;border-radius:14px;font-weight:800;color:#fff}.pill small{font-weight:500;color:#b6d7ca}.nav{display:flex;gap:6px;margin-bottom:10px;background:#0d2326;border-radius:14px;padding:6px}.nav button{flex:1;background:transparent;color:#c7e0d4;padding:12px 6px;border-radius:10px;font-weight:800}.nav button.active{background:#fee6a7;color:#4b3928;box-shadow:0 3px 0 #b98543}.scene{display:none;background:var(--paper);border:4px solid #e2c58e;border-radius:22px;overflow:hidden;min-height:590px;box-shadow:0 14px 45px #0005}.scene.active{display:block}.scenehead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;background:#fff4d9;border-bottom:2px solid #e7d0a4}.scenehead h2{margin:0;font-size:20px}.scenehead p{margin:4px 0 0;font-size:13px;color:#786854}.btn{background:#237969;color:white;border-radius:11px;padding:10px 14px;font-weight:800;box-shadow:0 3px 0 #13584d}.btn.gold{background:#f4b84d;color:#503518;box-shadow:0 3px 0 #ba7f27}.btn.red{background:#b84942;box-shadow:0 3px 0 #86362d}.btn.light{background:#f7e9c9;color:#705133;box-shadow:0 3px 0 #cfb883}.restaurant{background:linear-gradient(#edcf96 0 23%,#c58b57 23% 25%,#f4d8a5 25% 46%,#76492e 46% 48%,#d5a873 48%);position:relative;padding:17px 20px 14px;min-height:455px;isolation:isolate}.restaurant:before{content:"";position:absolute;inset:48% 0 0;background:repeating-linear-gradient(0deg,transparent 0 34px,#a8794938 35px 38px),repeating-linear-gradient(90deg,transparent 0 60px,#ac834c55 61px 64px);z-index:-1}.wall{display:flex;align-items:center;justify-content:space-between;gap:10px;height:85px;margin-bottom:10px}.window{height:76px;width:115px;border:7px solid #70432c;border-radius:45px 45px 6px 6px;background:linear-gradient(#7cbdb8,#d4e6a3);box-shadow:inset 0 0 0 3px #e6ca8b;position:relative;overflow:hidden}.window:before{content:"🌲🌳";position:absolute;bottom:-7px;font-size:44px}.window:after{content:"";position:absolute;left:50%;height:100%;width:5px;background:#70432c}.sign{background:#74472f;border:3px solid #8e603d;color:#fff0b9;padding:10px 30px;border-radius:9px;font-size:21px;font-weight:900;box-shadow:0 4px 0 #a26f46;text-align:center;letter-spacing:2px}.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.station{color:#453526;position:relative;min-height:115px;border:3px solid #8b5938;border-radius:14px 14px 9px 9px;background:linear-gradient(#f8d990 0 17%,#ad7246 17% 20%,#fff0cd 20% 72%,#b77d4f 72%);box-shadow:0 5px 0 #794e34;text-align:center;padding:7px 4px 13px}.station strong{display:block;font-size:16px}.station .icon{font-size:37px;display:block;line-height:1.2}.station small{font-size:12px;display:block}.progress{height:8px;background:#0002;border-radius:10px;overflow:hidden}.progress i{height:100%;display:block;background:#69ca8c;border-radius:10px;transition:width .2s}.tables{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;min-height:190px;padding-top:17px}.table{border:0;background:none;min-height:145px;position:relative;text-align:center;color:#472b20;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 2px 4px}.table .guest{font-size:39px;filter:drop-shadow(0 2px 0 #70432c40);line-height:1.1;position:absolute;bottom:68px;animation:bob 1.6s ease-in-out infinite}.table .bubble{font-size:12px;background:#fff;border-radius:12px;padding:5px 8px;box-shadow:0 2px 4px #0002;position:absolute;top:0;z-index:2;font-weight:800}.table .bubble b{color:#ac4a30}.table .desk{width:85%;max-width:155px;height:53px;background:#9a5533;border:5px solid #75472f;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 0 -3px #68412f,0 12px 0 -5px #3f2d20;font-size:22px;background-image:repeating-linear-gradient(100deg,transparent 0 26px,#f5c28322 27px 29px)}.table .pat{width:70%;margin-top:12px;height:7px;background:#6e4b34;border-radius:5px;overflow:hidden}.table .pat i{display:block;height:100%;background:#72d69c}.table small{display:block;color:#56371e;font-weight:800;margin-top:4px}.floorbar{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#603c2c;color:white;padding:9px 12px;margin-top:12px;border-radius:12px}.helper{font-size:13px}.tip{padding:11px 15px;background:#fff8e8;color:#67523e;font-size:13px;border-top:1px solid #e7d0a4}.tutorial{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(94%,660px);background:#192e31;color:#fff8d9;border-radius:18px;border:2px solid #f7ba60;padding:14px 17px;z-index:30;box-shadow:0 8px 30px #0006}.tutorial.on{display:block}.tutorial h3{margin:0 0 4px;color:#ffcf6b;font-size:17px}.tutorial p{margin:3px 0 10px;line-height:1.55}.tutorial button{float:right}.glow{animation:pulse 1.2s infinite;position:relative;z-index:31}@keyframes pulse{50%{outline:5px solid #ffe559;box-shadow:0 0 30px #ffff7d}}@keyframes bob{50%{transform:translateY(-4px)}}.battlefield{position:relative;height:265px;overflow:hidden;background:linear-gradient(#619cb1 0 43%,#6ea06a 43% 62%,#b49f60 62% 82%,#6f9c52 82%);border-bottom:4px solid #6c8d48}.mountains{position:absolute;top:0;left:0;right:0;height:100%;background:radial-gradient(ellipse at 15% 55%,#3c765e 0 18%,transparent 18.5%),radial-gradient(ellipse at 53% 60%,#548b68 0 22%,transparent 22.5%),radial-gradient(ellipse at 92% 58%,#42785e 0 20%,transparent 20.5%);opacity:.75}.cloud{position:absolute;top:13px;font-size:50px;opacity:.8}.castle{position:absolute;bottom:50px;font-size:85px;filter:drop-shadow(0 6px 1px #0003);line-height:1}.castle.left{left:1%}.castle.right{right:1%}.castleHP{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:20px;color:white;font-size:12px;font-weight:bold}.hpbox{width:34%;background:#263b3dbb;border-radius:10px;padding:7px}.hpbox .progress{margin-top:4px}.hpbox.enemy .progress i{background:#ea7775}.units{position:absolute;inset:0;pointer-events:none}.unit{position:absolute;bottom:45px;transform:translateX(-50%);font-size:37px;line-height:1;filter:drop-shadow(0 3px 0 #0004);transition:left .12s linear}.unit.att{animation:hit .25s infinite alternate}@keyframes hit{to{transform:translateX(-50%) rotate(-8deg)}}.unit .mini{height:5px;background:#40312e;border-radius:4px;overflow:hidden;width:32px;margin:auto}.unit .mini i{display:block;height:100%;background:#74e3a1}.unit.bad .mini i{background:#f26065}.unit.boss{font-size:59px}.fieldtitle{position:absolute;top:70px;left:50%;transform:translateX(-50%);padding:8px 16px;background:#172b35bb;color:#fff3c9;border-radius:12px;font-weight:800;white-space:nowrap}.battlecontrols{padding:13px;background:#fff4db}.battlebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.supply{flex:1;min-width:125px;font-weight:bold}.supply .progress{height:12px;margin:5px 0}.lineup{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.unitbtn{background:#fff;border:2px solid #ddbd87;border-radius:12px;padding:7px;color:#4d3d2b;font-weight:800;position:relative}.unitbtn span{display:block;font-size:32px}.unitbtn small{display:block;color:#7c6445;font-size:12px}.panel{padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:white;border:2px solid #e5d4b4;border-radius:14px;padding:13px;text-align:center;box-shadow:0 3px 0 #e5d4b4}.card h3{margin:7px 0;font-size:17px}.card p{margin:7px 0;font-size:13px;color:#6f6150;line-height:1.4}.card .big{font-size:51px;line-height:1.1}.rarity{display:inline-block;font-size:12px;font-weight:900;color:white;padding:3px 9px;border-radius:20px}.card .btn{width:100%;margin-top:6px;font-size:13px}.stage{display:flex;text-align:left;gap:12px;align-items:center}.stage .big{font-size:38px}.stage div:nth-child(2){flex:1}.stage button{width:auto;margin:0}.overlay{position:fixed;inset:0;background:#0a151bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.overlay.on{display:flex}.modal{background:#fff6e0;border:4px solid #d9b36d;border-radius:22px;padding:22px;width:min(94vw,660px);max-height:90vh;overflow:auto;text-align:center;box-shadow:0 16px 60px #0008}.modal h2{margin:6px 0 10px}.modal p{line-height:1.65}.story{background:linear-gradient(#142d3a,#285c51 65%,#3c5f3f);height:220px;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center}.story:before,.story:after{content:"🌲🌲🌳";position:absolute;bottom:-15px;font-size:68px;opacity:.65}.story:before{left:-30px}.story:after{right:-30px}.story .art{font-size:73px;z-index:1;animation:bob 2s infinite;filter:drop-shadow(0 5px 0 #0003)}.story .spark{position:absolute;top:10px;color:#ffdc7b;font-size:24px;animation:pulseAlt 3s infinite}@keyframes pulseAlt{50%{opacity:.35}}.resultgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.loot{padding:10px;background:#fff;border-radius:8px;min-width:85px}.toast{position:fixed;left:50%;top:85px;transform:translateX(-50%);background:#142e30;color:#fff7dc;border:2px solid #f5c368;padding:10px 18px;border-radius:12px;z-index:65;max-width:90%;text-align:center;display:none;font-weight:bold;pointer-events:none}.toast.on{display:block}.empty{padding:30px;color:#887666;text-align:center}.footer{color:#abc3b6;text-align:center;margin:12px 0;font-size:12px}.flash{position:absolute;bottom:60px;font-size:56px;animation:boom .65s forwards;z-index:4}@keyframes boom{0%{transform:scale(.5);opacity:1}70%{transform:scale(1.6)}100%{opacity:0;transform:scale(2)}}.hidden{display:none!important}@media(max-width:650px){.app{padding:7px}.header{flex-direction:column;align-items:flex-start;gap:7px}.resources{justify-content:flex-start}.pill{padding:5px 7px;font-size:12px}.brand h1{font-size:19px}.logo{width:44px;height:44px;font-size:26px}.nav button{font-size:12px;padding:10px 2px}.scene{border-width:3px;min-height:500px}.scenehead{padding:10px}.scenehead h2{font-size:17px}.scenehead p{font-size:11px}.restaurant{padding:10px 9px}.sign{font-size:15px;padding:6px}.window{width:62px;height:65px}.stations{gap:6px}.station{min-height:100px}.station strong{font-size:13px}.station small{font-size:11px}.tables{gap:5px}.table .bubble{font-size:10px;padding:4px}.table .guest{font-size:34px}.floorbar{font-size:11px}.floorbar .btn{font-size:11px;padding:8px}.battlefield{height:245px}.castle{font-size:53px}.unit{font-size:27px}.unit.boss{font-size:44px}.unitbtn{padding:5px 2px;font-size:11px}.unitbtn span{font-size:24px}.unitbtn small{font-size:10px}.lineup{gap:4px}.panel{padding:10px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.stage{display:block}.tutorial{bottom:7px}.tutorial p{font-size:13px}}
+.modal:has(#movie){width:min(98vw,980px);padding:12px}#movie{max-height:70vh;object-fit:contain} 
+.tutorial{position:static;transform:none;width:100%;margin:0 0 10px;overflow:auto;padding:10px 14px}.tutorial p{margin:0;font-size:14px}.tutorial button{font-size:12px;padding:5px;margin-top:4px}.tutorial.on{display:block}.glow{z-index:2}
+#runner{position:absolute;pointer-events:none;z-index:4;transform:translate(-50%,-100%);font-size:34px;filter:drop-shadow(0 4px 2px #46281b55)}#runner span{display:block}#runner.moving span{animation:stride .36s infinite alternate}#runner b{position:absolute;font-size:21px;left:24px;bottom:0}@keyframes stride{from{transform:rotate(-7deg)}to{transform:translateY(-4px) rotate(7deg)}}
+.tables{padding-top:54px}.table .bubble{top:3px}.grid.roster{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}#ranks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:18px}#ranks button{border-radius:10px;padding:11px 2px;font-weight:bold;color:#4c3741;background:white;border:2px solid var(--tone)}#ranks button.selected{background:#323047;color:white;box-shadow:0 4px var(--tone)}
+.intel{background:#fffdf7;border:1px solid #e5c394;border-radius:14px;margin:10px 0;padding:12px;text-align:left;line-height:1.65}.intel strong{color:#993e34}.intel p{margin:2px auto}.unitbtn{min-height:95px;touch-action:manipulation}.unitbtn.wait{background:#efe4d1}.unitbtn>*{pointer-events:none}.unitbtn em{font-style:normal;display:block;color:#1a715b;font-size:12px}.unitbtn.wait em{color:#933826}.unit sup{position:absolute;top:-16px;font-size:15px;left:30%}.unit i.fx{position:absolute;color:#fff;font:bold 13px sans-serif;background:#713643;border-radius:6px;padding:3px;white-space:nowrap;bottom:115%;left:0}.stage{margin:10px 0}.stage .btn{width:auto}.stage p{font-size:14px}.unitbtn span{line-height:1.1}.unitbtn{overflow-wrap:anywhere}
+@media(max-width:600px){#ranks{grid-template-columns:repeat(3,1fr)}.stage{display:flex;flex-wrap:wrap}.stage .big{font-size:27px}.stage .btn{padding:9px}.unitbtn em{font-size:10px}.scenehead p{font-size:12px}.battlefield{height:210px}.nav{flex-wrap:wrap}.nav button{min-width:50px}.table .guest{bottom:72px}.table{min-height:155px}.helper{font-size:11px}}
+#owner{position:absolute;pointer-events:none;z-index:6;width:88px;height:auto;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 1px #69391f55)}#runner[hidden],#helperButton[hidden],#helperState[hidden]{display:none!important}.tables{padding-top:96px}.table .bubble{top:0}.floorbar{justify-content:flex-start;gap:15px}#ownerState{color:#ffdf85;font-size:13px}.floorbar{flex-wrap:wrap}.floorbar .btn{margin-left:auto}#runner{z-index:5}
+@media(max-width:600px){#owner{width:70px}.tables{padding-top:79px}.floorbar{gap:6px}}
+#flavors{background:#fff0c8;padding:10px 16px;font-size:14px;line-height:1.65}.choices{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}.taste,#mealChoice{padding:9px;background:#fffaf0;border:1px solid #b49060;color:#453326;border-radius:10px;font:inherit}.taste[aria-pressed=true]{background:#226856;color:white}#mealChoice{width:100%}.table .bubble{line-height:1.25}.tables .table{min-height:175px}.table .guest{bottom:81px}#counterText{overflow-wrap:anywhere}#mealLive{background:#21594c;color:white;padding:7px;text-align:center;font-size:14px}
+#pad{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:10px;font-size:13px;color:#422819;font-weight:bold}#pad div{display:flex;gap:5px}#pad button{touch-action:none;user-select:none;-webkit-user-select:none;width:46px;height:43px;border-radius:10px;color:#fff4df;background:#784630;box-shadow:0 3px #48291e;font-size:19px}#pad button:active{background:#20665c}#room{touch-action:manipulation}#owner{z-index:8} @media(max-width:580px){#pad span{max-width:100px;font-size:12px}#pad button{width:41px}} #handGuide{position:fixed;z-index:1000;pointer-events:none;user-select:none;line-height:1;font-size:clamp(35px,5vw,46px);filter:drop-shadow(0 2px 2px #50261199);transform:translate(-50%,-100%);animation:tapDown .8s ease-in-out infinite alternate}
+#handGuide[data-side="below"]{transform:translate(-50%,0);animation-name:tapUp}
+@keyframes tapDown{from{transform:translate(-50%,calc(-100% - 9px))}to{transform:translate(-50%,-100%)}}
+@keyframes tapUp{from{transform:translate(-50%,9px)}to{transform:translate(-50%,0)}}
+.lessonFocus{outline:3px solid #ffbe24!important;outline-offset:3px;box-shadow:0 0 0 7px #693414bd,0 0 22px 9px #ffdc5b80!important}
+@media(prefers-reduced-motion:reduce){#handGuide{animation:none!important}}
+#pad[hidden]{display:none!important}.btn.gold:disabled{background:#c9cdd1;color:#424950;opacity:1;box-shadow:0 3px 0 #8a9198;cursor:not-allowed}#supplyUpgrade{font-variant-numeric:tabular-nums;min-width:132px}
+#kingStatus{background:#492c42;color:#fff3ce;padding:9px;font-size:14px;font-weight:bold;text-align:center}#aimManager{margin:0 0 10px;width:100%}.bossWave{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#ffb94288 70%,#fffacd 99%);animation:shock .8s ease-out forwards;z-index:4}.bossWave.fall{background:linear-gradient(90deg,transparent,#dcb5ff99,#fff)}@keyframes shock{from{transform:translateX(95%)}to{transform:translateX(-100%);opacity:.1}}.unit.chief{font-size:46px}.unit.chief .mini,.unit.boss .mini{width:48px;height:7px}.unit.chief sup,.unit.boss sup{left:10%;top:-22px;font-size:18px}.unit.air{filter:drop-shadow(0 0 5px #ffcf65)}.fieldtitle{z-index:5;font-size:clamp(12px,3.5vw,16px)}
+body{background-color:#ecd5af;background-image:radial-gradient(#d7b786 1.5px,transparent 2px);background-size:18px 18px;color:#633828;--ink:#633828;--paper:#fff7e3}
+.app{max-width:1080px}.header,.footer,.brand small{color:#6f422e}.logo{background:#ffedc8;border:2px solid #865036}.brand h1{font-size:23px;font-weight:950}.pill{color:#653621;background:#fff8df;border:2px solid #99623e;box-shadow:0 3px #c19b72}.pill small{color:#76432d}
+.nav,.floorbar{background:repeating-linear-gradient(1deg,#a26441 0 3px,#a96a43 4px 13px,#ae714b 14px 18px);border:3px solid #683c2a;box-shadow:inset 0 3px #d69963,0 4px #78472c}.nav button{color:#fff9de;text-shadow:0 1px #623525}.nav button.active{text-shadow:none;background:#ffdc86;color:#63351e}
+.scene,.modal{border:4px solid #74442d;box-shadow:0 6px #a66f49,0 14px 24px #74351025}.scenehead{background:#ffeed0}.restaurant{background:repeating-linear-gradient(90deg,#d7ad7d 0 9%,#c69263 9.2% 9.5%,#e4bf90 9.7% 10%)}.restaurant:before{inset:187px 0 0;background:conic-gradient(#f5ead2 25%,#e9d9b9 0 50%,#f5ead2 0 75%,#e9d9b9 0) 50% 0/92px 92px;border-top:12px solid #a26d45;box-shadow:0 -4px #72472d,inset 0 12px #9b62341f}
+.station{border-radius:20px 20px 12px 12px;background:linear-gradient(#fff0c7 0 78%,#ebbc82 79% 82%,#ce915e 83%);border:3px solid #774532;box-shadow:0 5px #79432c,inset 0 5px #fffaeb;padding-bottom:22px}.station small{font-weight:bold}.wall .sign{border-radius:18px;background:#93583c;border:4px solid #713c2c;box-shadow:inset 0 0 0 2px #efbc71,0 4px #996844}.table .desk{background:repeating-linear-gradient(0deg,#e5ab6d 0 10px,#cf9159 11px 13px);border:4px solid #80462c;box-shadow:inset 0 4px #ffd395,0 7px #ad6339,0 10px #743c26,0 17px #82452725}.table .bubble{border:2px solid #915737;background:#fff9e3;top:-5px}.table .guest{bottom:65px}.tables .table{min-height:186px}.table .pat{margin-top:17px}
+.btn,.btn.gold,.btn.light,.btn.red{border:2px solid #713d2b;border-radius:15px}.btn{background:#40877c}.btn.gold{background:#ffca60}.card,.unitbtn,.intel{border-radius:18px;border:2px solid #ad744c;background:#fffaf0}.unitbtn{box-shadow:0 3px #a46a42}.card .big{font-size:20px}.tutorial{background:#66422f;border-color:#ffe0a2}.tip{color:#78472b}.battlefield{background:linear-gradient(#8fd2df 0 42%,#aac977 42% 62%,#edc482 62% 82%,#baca80 82%)}.mountains{opacity:.48}.battlecontrols{background:#ffebc1}#kingStatus{background:#754337}
+.pic{background-position:0 0;background-size:600% 100%;display:inline-block;vertical-align:middle;width:60px;height:60px;pointer-events:none;background-repeat:no-repeat}.logo .pic{width:62px;height:62px;margin:-5px}.guest .pic{width:86px;height:86px}.card .pic{width:116px;height:116px;display:block;margin:auto}.unit .pic{width:68px;height:68px;display:block}.unit.bad .pic{transform:scaleX(-1)}.unit.boss .pic,.unit.chief .pic{width:90px;height:90px}.unit .mini{position:relative;top:5px}.unit{filter:none}.unit sup{z-index:2}.unitbtn .pic{width:58px;height:58px}#runner .pic{width:59px;height:59px}.unit .fx{z-index:2}.unit.att{animation:none}.pic.swing{background-position:100% 0}.unitbtn.wait{background:#e6d5bc}#owner{width:102px}.nav .pic{width:26px;height:26px}.nav button{padding:8px 3px}
+@media(max-width:650px){.unit .pic{width:47px;height:47px}.unit.boss .pic,.unit.chief .pic{width:64px;height:64px}.unitbtn .pic{width:41px;height:41px}.guest .pic{width:72px;height:72px}#owner{width:78px}.logo .pic{width:46px;height:46px}.table .bubble{top:3px}.nav .pic{width:18px;height:18px}.station small{font-size:10px}.station{padding-bottom:20px}.brand h1{font-size:19px}.card .pic{width:94px;height:94px}}
+</style></head><body>
+<div class="app" id="gameRoot"><header class="header"><div class="brand"><div class="logo"><i class="pic n33"></i></div><div><h1>喵喵勇士</h1><small>魔法披薩店 · 冒險篇</small></div><button class="btn gold" onclick="guideMenu()">📖 新手教學</button></div><div class="resources" id="resources"></div></header>
+<nav class="nav" id="nav"><button data-tab="shop" onclick="tab('shop')">🍕 披薩店</button><button data-tab="battle" onclick="tab('battle')">⚔️ 出征</button><button data-tab="heroes" onclick="tab('heroes')"><i class="pic n0"></i> 勇士</button><button data-tab="gacha" onclick="tab('gacha')">🔮 扭蛋</button><button data-tab="upgrades" onclick="tab('upgrades')">🔧 升級</button></nav><div class="tutorial" id="tutorial"></div>
+<section class="scene active" id="shop"><div class="scenehead"><div><h2>森林裡的魔法披薩店</h2><p>製作、取餐、送餐，讓顧客滿意！</p></div><button class="btn light" onclick="help()">❔ 說明</button></div><div id="flavors" hidden></div><div class="restaurant" id="room"><canvas id="owner" width="240" height="220" aria-label="主角橘貓店長"></canvas><div id="runner" hidden><span><i class="pic n34"></i></span><b id="tray"></b></div><div class="wall"><div class="window"></div><div class="sign">MEOW PIZZA<br><small style="font-size:12px;letter-spacing:1px">魔 法 披 薩</small></div><div class="window"></div></div><div class="stations"><button class="station" id="oven" onclick="goChef('oven')"><span class="icon">🔥</span><strong>魔法烤箱</strong><small id="ovenText">點擊製作鮪魚披薩</small><div class="progress"><i id="ovenBar" style="width:0"></i></div></button><button class="station" id="counter" onclick="goChef('counter')"><span class="icon">🍕</span><strong>出餐檯</strong><small id="counterText">待取披薩 0</small></button><button class="station" id="stock" onclick="goChef('stock')"><span class="icon">🧺</span><strong>食材倉庫</strong><small id="stockText">補充食材</small></button></div><div class="tables" id="tables"></div><div id="pad" hidden><span>點地板移動 · 方向鍵 / WASD</span><div><button data-move="a" aria-label="往左">◀</button><button data-move="w" aria-label="往上">▲</button><button data-move="s" aria-label="往下">▼</button><button data-move="d" aria-label="往右">▶</button></div></div><div class="floorbar"><span id="hand">店長手上：0 份披薩</span><span id="ownerState">店長待命</span><span class="helper" id="helperState"></span><button class="btn gold" hidden id="helperButton" onclick="toggleHelper()">小幫手：開</button></div></div><div class="tip">製作順序：烤箱 → 出餐檯取餐 → 點擊顧客餐桌。戴護目鏡的橘貓就是你，點擊目的地讓牠走過去。</div></section>
+<section class="scene" id="battle"><div class="scenehead"><div><h2>森林遠征</h2><p>通關後才會顯示下一關。食材只用於入場。</p></div><button class="btn light" id="retreat" onclick="retreat()">返回關卡</button></div><div id="stages" class="panel"></div><div id="combat" class="hidden"><div id="mealLive" hidden></div><div class="battlefield" id="field"><div class="mountains"></div><span class="cloud" style="left:20%">☁️</span><span class="cloud" style="right:22%">☁️</span><div class="castle left">🏰</div><div class="castle right">🏚️</div><div class="castleHP"><div class="hpbox">貓咪基地 <span id="homeHP"></span><div class="progress"><i id="homeBar"></i></div></div><div class="hpbox enemy">鼠鼠基地 <span id="enemyHP"></span><div class="progress"><i id="enemyBar"></i></div></div></div><div class="fieldtitle" id="battleTitle">森林入口</div><div class="units" id="units"></div></div><div id="kingStatus" hidden></div><div class="battlecontrols"><button id="aimManager" class="btn light" hidden onclick="switchAim()"></button><div class="battlebar"><div class="supply">⚡ 補給 <span id="supply"></span><div class="progress"><i id="supplyBar"></i></div><small id="supplyRate"></small></div><button class="btn gold" id="supplyUpgrade" onclick="upgradeSupply()">升級補給</button><button class="btn red" id="missile" onclick="missile()">🍕 披薩飛彈</button></div><div class="lineup" id="deploy"></div></div><div class="tip">召喚勇士會消耗補給。升級容量與恢復速度，並用披薩飛彈擊退集結的敵人。</div></div></section>
+<section class="scene" id="heroes"><div class="scenehead"><div><h2>我的勇士與編成</h2><p>最多編入5名勇士，每10級強化外觀。</p></div></div><div class="panel"><div id="ranks"></div><div class="grid roster" id="heroGrid"></div></div></section>
+<section class="scene" id="gacha"><div class="scenehead"><div><h2>魔法扭蛋</h2><p>召喚來自不同王國的貓咪勇士</p></div></div><div class="panel" style="text-align:center"><div class="story" style="height:210px"><div class="spark">✦　✧　✦</div><div class="art">🔮</div></div><h2>森林星願召喚</h2><p id="rates">一般抽取機率（保底除外）<br>普通 52% · 稀有 25% · 史詩 13% · 神話 7% · 非凡 2.7% · 隱藏 0.3%</p><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap"><button class="btn" id="single" onclick="draw(1)">💎 10　單抽</button><button class="btn gold" id="ten" onclick="draw(10)">💎 100　十連抽</button></div><p id="pityText"></p><div id="gachaResults" class="grid"></div></div></section>
+<section class="scene" id="upgrades"><div class="scenehead"><div><h2>披薩店工坊</h2><p>只使用小店金幣升級經營設施。</p></div><button class="btn light" onclick="replay()">重看故事</button></div><div class="panel"><div class="grid" id="upgradeGrid"></div><p>稀有食材可在此用於研發新品，讓每份餐點更有價值。</p><button class="btn gold" id="recipeBtn" onclick="recipe()">🍄 研發魔法食譜</button><div style="margin-top:22px"><button class="btn light" onclick="restartTutorial()">重新學習教學</button> <button class="btn red" onclick="resetGame()">清除進度</button></div></div></section>
+<div class="footer">試玩版 v0.4.2 · 自動儲存於此瀏覽器</div></div><div class="toast" id="toast"></div><div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div id="handGuide" hidden aria-hidden="true"></div><script>
+const $=id=>document.getElementById(id), fmt=n=>Math.floor(n).toLocaleString('zh-TW'), clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const rarity=['普通','稀有','史詩','神話','非凡','隱藏'], colors=['#78909c','#369a65','#427cca','#965bb8','#c88724','#b74366'];
+const heroData=[
+['守護小貓','🐱','盾牌',0,180,17,22,0],['斥候小貓','🐈','突刺',0,85,22,17,0],['弓箭小貓','😺','遠程箭',0,85,25,25,0],['料理小貓','😸','鍋鏟',0,110,24,20,0],['鐵甲騎士','🐈‍⬛','重盾',1,290,22,36,1],['火焰法師','😻','火球',1,100,44,38,1],['風語刺客','😼','疾風斬',2,125,62,46,1],['森林祭司','😽','光球',2,150,54,42,1],['雷霆劍聖','⚡','雷光',3,245,88,63,1],['冰霜龍貓','🐲','冰霜',3,335,71,66,1],['星輝貓王','👑','星爆',4,480,126,85,1],['月影幻貓','🌙','月影斬',5,590,168,95,1],['流浪槍兵','🐾','長槍',0,145,30,27,1]];
+const stagesData=[['森林入口','🌲',3,1,450],['蘑菇小徑','🍄',4,1.3,650],['鼠鼠糧倉','🧀',5,1.6,900],['月光溪谷','🌙',6,2,1250],['鼠王城堡','🏰',8,2.6,1750],['鼠王總攻','👑',10,3.2,2300]];
+const fresh=()=>({gold:0,training:0,gems:0,stock:0,rolls:0,welcome:false,rare:0,tables:2,oven:1,helper:0,edition:4,recipe:0,owned:{0:1,1:1},team:[0,1],cleared:[],pity:0,tut:0,guideVersion:12,intro:false});
+let s=fresh();try{const old=JSON.parse(localStorage.getItem('meowMagicV1'));if(old){s={...s,...old};if(old.guideVersion!==12&&old.tut===10){s.tut=12;s.welcome=true}s.guideVersion=12;if(old.rolls==null){s.rolls=old.tut===10?3:0;if(old.tut<10){s.gems=Math.max(0,s.gems-100-(s.cleared?.includes(0)?20:0));s.gold=Math.max(0,s.gold-150-(s.cleared?.includes(0)?150:0));s.training=Math.max(0,s.training-100-(s.cleared?.includes(0)?160:0));s.stock=Math.max(0,s.stock-20-(s.cleared?.includes(0)?10:0));s.rare=Math.max(0,s.rare-(s.cleared?.includes(0)?3:0))}}if(old.edition!==4){s.rehire=Math.min(6,Math.max(0,(old.helper||0)-(old.edition===3?0:1)));s.helper=0;s.edition=4}}}catch(e){}
+
+if(!Array.isArray(s.cleared))s.cleared=[];
+delete s.unlocked;
+let current='shop', guests=[], baking=0, bakeTotal=0, ready=0, hand=0, helperOn=s.helper>0, helperWait=0, spawnWait=0, battle=null, toastTimer, storyTimer, storyPage=0, modalType='', last=performance.now(), uiTime=0;
+let practicing=false;function save(){if(practicing)return;if(s.tut>=5&&s.tut<=8&&battle)s.lessonBattle=battle;else delete s.lessonBattle;try{localStorage.setItem('meowMagicV1',JSON.stringify(s))}catch(e){}}
+function resources(){if(s.tut<12){$('resources').innerHTML='<div class="pill">教學免費 · 完成後領取物資與 30 💎</div>';return}$('resources').innerHTML=[['🪙',s.gold,'店金'],['🔧',s.training,'勇士金'],['💎',s.gems,'扭蛋石'],['🌾',s.stock,'庫存'],['🍄',s.rare,'稀有']].map(([i,v,n])=>'<div class="pill">'+i+' '+fmt(v)+' <small>'+n+'</small></div>').join('')}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+function modal(html,type='generic'){stopWalk();$('gameRoot').inert=true;modalType=type;$('modal').innerHTML=html;$('overlay').classList.add('on')}
+function closeModal(){$("gameRoot").inert=false;$('overlay').classList.remove('on');clearInterval(storyTimer);modalType=''}
+function paint(c,id,t=0,walk=0,attack=0,lv=1){
+const rat=id>=50,boss=id>=56,main=id===33,chef=id===34||id===3,guest=id>=35&&id<40;
+const cocoa='#693e30',ivory='#fff6e7',pink='#ffaaa0',gold='#ffd063',leather='#bb7950';
+const fur=rat?['#958997','#ad9796','#a98e77','#92b2c5','#9b9ba1','#bc8473','#b79a79','#9991b0','#a09989','#8ab5ce','#ec8b63','#72607a'][id-50]:main?'#ecae75':['#edb074','#d5986e','#96aeb1','#df9660','#8d8491','#ffa05a','#93829f','#efbc8e','#d39262','#9fc6dd','#ffbd68','#9785b3'][id%12];
+const accent=id===1?"#509576":main?'#c95135':['#497c8c','#c5553f','#598956','#e6933f','#5d6293','#df5838','#975382','#409e8c','#367ca8','#679ed0','#a03a43','#7d4a99','#b26337'][id%13];
+const kind=[1,0,2,3,1,4,5,4,5,4,6,6,7,7,3,0,4,1,2,5,1,4,4,2,6,2,5,1,0,6,5,6,4][id]??(boss?6:rat?[5,0,2,4,1,7][id-50]:0);
+const a=Math.sin(t*12)*walk,drift=Math.sin(t*4),hop=-Math.abs(a)*3+drift*1.25;
+c.save();c.lineJoin='round';c.lineCap='round';
+function p(d,f,s=cocoa,w=2.7){let q=new Path2D(d);if(f){c.fillStyle=f;c.fill(q)}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(q)}}
+function e(x,y,r,h,f,s=null,w=2.6,rot=0){c.beginPath();c.ellipse(x,y,r,h,rot,0,Math.PI*2);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function mirror(x,fn){c.save();c.translate(68,0);c.scale(x,1);c.translate(-68,0);fn();c.restore()}
+e(63,115,48,6,'#72462833');
+c.translate(attack*4,0);
+c.save();c.translate(50,91);c.rotate(.1*drift+.09*a);c.translate(-50,-91);
+if(rat){p('M47 95 Q14 122 8 96 Q3 80 18 85 Q26 88 18 94',null,cocoa,7);p('M47 95 Q14 122 8 96 Q3 80 18 85 Q26 88 18 94',null,pink,3)}
+else{p('M48 90 Q31 107 23 93 C12 72 -2 91 12 103 Q28 118 53 101Z',fur);p('M12 100 Q3 86 15 87 Q21 88 22 95Z',ivory,null)}
+c.restore();
+for(let d of [-1,1])e(68+d*(18+6*a),108-Math.max(0,d*a)*7,9,8,ivory,cocoa);
+c.translate(0,hop);c.rotate(-attack*.025);
+if(!guest&&!rat){
+p('M46 63 Q31 84 16 99 Q31 110 60 96 L70 69Z',accent);p('M22 98 Q38 99 48 91',null,gold,3);
+p('M23 58 L55 56 L52 78 L20 77Z','#b7784f');e(22,68,11,11,'#d99c6e',cocoa);p('M23 74 C11 70 24 56 27 67 Q28 72 22 68',null,'#845139',2)}
+p('M46 65 Q34 78 39 101 Q41 113 89 107 Q99 104 94 77 L86 65Z',ivory);
+p('M41 94 Q60 99 94 91 L95 99 Q66 106 40 101Z',leather);
+p('M77 96 L93 90 L96 74 L82 78Z',leather);
+p('M53 67 L68 88 L84 69Z',accent);p('M63 72 L69 82 L75 73Z','#88d9e4',cocoa,1.7);
+e(94,97,11,9,'#c58a5e',cocoa);p('M85 92 Q93 99 103 91',null,cocoa,1.8);e(94,96,2,2,gold);
+c.save();c.translate(0,Math.sin(t*3)*.8);
+for(let d of [-1,1])mirror(d,()=>{
+ if(rat){e(32,28,21,21,fur,cocoa);e(32,28,15,15,pink)}
+ else{p('M27 45 Q14 -4 39 11 L58 27Z',fur);p('M30 32 Q24 6 44 21Z','#ffa7a0',null)}
+});
+p('M27 39 Q31 14 69 16 Q102 16 110 41 C125 71 99 78 70 77 C38 78 13 69 27 39Z',fur);
+p('M25 55 Q30 46 43 47 Q55 46 68 33 Q82 47 98 46 Q111 46 113 56 C111 69 92 76 69 75 Q28 76 25 55',ivory,null);
+for(let d of [-1,1])mirror(d,()=>{
+ e(36,58,10,6,'#ffaca0');p('M32 56 l-1 3 M36 56 l-1 3 M40 56 l-1 3',null,'#ed796c',1.4);
+ p('M28 53 L16 50 M28 57 L17 59',null,cocoa,2);
+ if(attack>.5)p('M46 45 L53 49',null,cocoa,3);
+ if((t+id*.31)%3.8<.13)p('M46 53 Q50 49 54 53',null,cocoa,2.6);
+ else{e(50,50,3.6,4.4,'#543022');e(49,48.6,1,1,'white')}
+});
+p('M62 54 Q67 74 74 54Z','#ff927d',cocoa,2);
+p('M60 52 Q64 56 68 52 Q72 56 76 52',null,cocoa,2.4);
+if(rat){e(68,51,5,3.5,"#4e3031");p("M44 40 l10 5 M82 45 l9 -5",null,cocoa,2.7)}
+if(chef){p('M42 31 L40 23 C24 17 37 3 49 10 Q61 -3 75 9 C92 3 107 20 91 24 L89 31Z',ivory);p('M43 25 L89 25',null,'#c28d68',2)}
+else if(kind===6||id===37){
+p('M43 30 L35 8 L54 17 L68 3 L81 17 L101 8 L92 31Z',gold);p('M60 20 L68 12 L76 20 L68 28Z',accent,cocoa,2);p('M43 30 L92 30',null,cocoa,3)}
+else if(kind===4){
+p('M29 31 Q50 5 78 5 L99 13 L76 16 L94 28 Q61 23 29 31Z',accent);p('M28 33 Q67 16 104 31',null,cocoa,6);p('M28 33 Q67 16 104 31',null,gold,2.7);e(64,20,5,5,gold,cocoa,1.6)}
+else if(kind===0&&!guest&&id!==1){
+p('M31 26 Q66 8 105 27',null,cocoa,9);p('M31 26 Q66 8 105 27',null,leather,5);
+for(let d of [-1,1])mirror(d,()=>{e(52,21,15,10,leather,cocoa,2.7,-.23);e(52,21,10,6,'#92cae8',cocoa,1.9,-.23);e(49,19,4,2,'white',null,1,-.4)})}
+else if(!guest&&!rat){
+p('M34 28 Q66 6 101 25 L102 33 Q72 21 34 36Z',accent);p('M58 24 L68 15 L78 24 L68 34Z',gold,cocoa,2);e(68,24,4,4,accent);
+if(kind===2||kind===7||id===1)p('M36 33 Q13 32 13 9 Q31 11 36 33Z',kind===7?gold:'#83c99e')}
+c.restore();
+e(49-a*4,80,8,10,ivory,cocoa,2.5,.45);
+c.save();c.translate(94,80);c.rotate(.1*a+attack*.75);c.translate(-94,-80);
+if(kind===1){p('M83 79 L99 70 L116 77 Q116 98 101 106 Q85 102 83 79Z',gold);p('M89 81 L99 76 L111 80 Q110 95 101 100 Q91 96 89 81Z',accent,cocoa,1.8);p('M94 86 H106 M100 81 V94',null,ivory,3)}
+else if(kind===2){p('M103 57 Q132 83 101 108',null,cocoa,6);p('M103 57 Q132 83 101 108',null,gold,2.8);p('M103 57 L93 81 L101 108 M90 81 L121 81',null,cocoa,1.8)}
+else if([4,7,6].includes(kind)){p('M99 104 L111 57',null,cocoa,6);p('M99 104 L111 57',null,leather,3);if(kind===7)p('M101 59 L115 37 L120 60 L110 66Z','#c9e3e3');else{e(112,57,11,11,gold,cocoa);e(112,57,7,7,accent);e(110,54,3,3,ivory)}}
+else if(kind===5){p('M96 91 L111 58 L124 46 L123 62 L105 92Z','#d4edef');p('M92 76 L112 86',null,cocoa,6);p('M92 76 L112 86',null,gold,3)}
+else if(!guest&&!rat){e(87+a*3,78,8,10,ivory,cocoa,2.5,-.47)}
+c.restore();
+if(lv>=10)for(let i=0;i<Math.min(5,Math.floor(lv/10));i++)e(45+i*8,98,3,3,gold,cocoa,1);
+c.restore()
+}
+
+const skins=new Set();
+function skin(i){
+ if(skins.has(i))return;
+ const m=document.createElement('canvas');m.width=1152;m.height=192;
+ const ctx=m.getContext('2d');
+ for(let j=0;j<6;j++){
+ ctx.save();ctx.translate(j*192,0);ctx.scale(1.5,1.5);ctx.beginPath();ctx.rect(0,0,128,128);ctx.clip();paint(ctx,i,[.8,.13,.28,.39,.51,.5][j],j>0&&j<5?1:0,j===5?1:0);ctx.restore()
+ }
+ const style=document.createElement('style');
+ style.textContent='.pic.n'+i+'{background-image:url('+m.toDataURL('image/png')+')}';
+ document.head.appendChild(style);skins.add(i)
+}
+for(const i of [0,33,34,35,36,37,38])skin(i)
+function pic(id,frame=0){skin(id);return '<i aria-hidden="true" class="pic n'+id+'" style="background-position:'+frame*20+'% 0"></i>'}
+function soldier(u,b,i){
+ if(b.drill&&u.side<0)return '🎯';
+ const id=u.side===1?u.id:u.manager?61:u.boss?56+u.king:50+u.kind;
+ let f=u.attack?(u.cd>.5?5:0):u.manager||b.reinforce||b.time===0?0:1+(Math.floor(b.time*7)+i)%4;
+ return pic(id,f)
+}
+function film(c,t,actor){
+const {sin,cos,PI}=Math,lim=x=>Math.max(0,Math.min(1,x)),p=(a,b)=>lim((t-a)/(b-a)),mix=(a,b,f)=>a+(b-a)*f,ink='#40243a',milk='#fff1c9',orange='#fda64b';
+function box(x,y,w,h,k,r=0){c.fillStyle=k;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function dot(x,y,r,k,h=r){c.fillStyle=k;c.beginPath();c.ellipse(x,y,r,h,0,0,2*PI);c.fill()}
+function poly(k,...a){c.fillStyle=k;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
+function line(k,w,...a){c.strokeStyle=k;c.lineWidth=w;c.lineCap='round';c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.stroke()}
+function label(s,x,y,n,k=milk){c.fillStyle=k;c.font='bold '+n+'px "Noto Sans CJK TC",sans-serif';c.textAlign='center';c.fillText(s,x,y)}
+function local(x,y,z,f,dir=1){c.save();c.translate(x,y);c.scale(z*dir,z);f();c.restore()}
+function pizza(x,y,z){local(x,y,z,()=>{dot(0,3,45,'#ae4a25',25);dot(0,0,45,'#ffa83c',25);dot(0,0,38,'#ef5032',21);dot(0,0,35,'#ffdd68',19);for(let i=0;i<6;i++)dot(cos(i*1.05)*23,sin(i*1.05)*11,6,'#d74332',4);line('#fffbaf',2,-33,-9,33,9);line('#fffbaf',2,0,-19,0,19)})}
+function cat(x,y,z,walking=0,k=orange,dir=1,crown=false){
+ let id=k===orange?33:k==='#f4ead4'||k==='#fff2de'?34:k==='#ecdac9'?0:k==='#9e95ac'?2:35+Math.floor(x/91)%4;
+ c.save();c.translate(x,y);c.scale(z*dir*1.52,z*1.52);c.translate(-65,-118);paint(c,id,t,walking);c.restore()
+}
+function mouse(x,y,z){c.save();c.translate(x,y);c.scale(z,z);c.translate(-60,-116);paint(c,50,t,1);c.restore();pizza(x-26,y-79,.62)}
+function forest(scroll,night=false){
+let g=c.createLinearGradient(0,0,0,440);g.addColorStop(0,night?'#273252':'#6dc7bb');g.addColorStop(1,night?'#dc8b77':'#fff6b0');box(0,0,960,540,g);dot(690,105,64,'#fff5bf');
+for(let j=0;j<2;j++)for(let i=0;i<12;i++){let x=(i*120+1600-scroll*(j+1)*.35)%1440-200,y=110+j*48+cos(i*75)*55;box(x-14,y,28,400,j?'#29615b':'#699b78');for(let h=0;h<3;h++)poly(j?'#30776a':'#80b789',x,y-140+h*62,x-107,y+57+h*62,x+107,y+57+h*62)}
+box(0,359,960,190,'#74a35b');dot(480,432,730,'#e6b577',57);
+for(let i=0;i<42;i++){let x=(i*81+5200-scroll)%1060-40,y=470+sin(i*81)*18;poly('#336a4c',x,y,x-9,y-26,x+6,y-10,x+12,y-33,x+13,y);dot(x,y-18,4,i%2?'#fff2ac':'#f8a866')}
+}
+function shop(x){local(x,385,1,()=>{box(-170,-228,340,228,'#f2bd78',8);poly('#7f353a',-210,-221,0,-358,210,-221);for(let i=0;i<4;i++)line('#c04e36',17,-183+i*45,-233-i*29,183-i*45,-233-i*29);box(-60,-159,120,159,'#593745',28);box(-54,-154,108*(1-p(8,10)),154,'#a45536',20);for(let i of [-1,1]){box(i*112-34,-145,68,93,'#713741',15);box(i*112-28,-139,56,81,'#ffe289',10);line('#ad633e',6,i*112,-137,i*112,-58)}box(-124,-243,248,69,'#593741',15);label('魔法披薩店',0,-199,31);pizza(0,-291,1.16)})}
+function room(){box(0,0,960,540,'#efc795');for(let i=0;i<14;i++)box(i*75,0,4,360,'#dcad78');box(0,340,960,200,'#ae684c');for(let i=0;i<6;i++)line('#834937',3,0,350+i*34,960,350+i*34);for(let x of [156,480,804]){box(x-90,40,180,198,'#834a3a',65);box(x-79,52,158,174,'#80c7b2',58);dot(x+30,112,28,'#fff2a6');line('#804633',8,x,47,x,229);line('#804633',8,x-80,145,x+80,145)}for(let x of [313,647]){line(ink,4,x,0,x,80);dot(x,91,23,'#fff6a4');poly('#a34436',x-44,90,x+44,90,x,42)}}
+function table(x,y,w){box(x-w*.41,y,w*.82,120,'#774337',9);box(x-w/2,y-11,w,33,'#87432b',11);box(x-w/2,y-15,w,23,'#e79c54',10)}
+if(actor){c.clearRect(0,0,240,220);cat(117,205,1.06,actor.walk,orange,actor.dir,true);if(actor.hand)pizza(113+actor.dir*54,151,.78);return}
+let sub='';
+if(t<10){let d=620*p(0,7);forest(d);shop(1310-d);let x=120+570*p(0,9.7);cat(x,423-37*p(8,10),1.12,1);for(let i=0;i<3;i++)dot(x+80+i*26,290-16*i+sin(t*5+i)*6,5+i,'#fff7ce');sub=t<5?'小貓勇士在森林裡迷了路，肚子咕嚕咕嚕叫。':'「好香啊……森林裡怎麼會有披薩店？」'}
+else if(t<20){room();cat(125,334,.83,0,'#cec1b8');cat(285,334,.78,0,'#e88c69',-1);table(204,278,310);pizza(205,259,.85);cat(495,442,1.45);cat(860-143*p(10,15),427,1.2,t<15?1:0,'#f4ead4',-1);table(613,360,521);pizza(834-206*p(10,16),330+sin(t*7)*3,1.34);sub=t<15?'「請給我一份鮪魚披薩！」':'店員把招牌披薩端上桌，偷偷眨了一下眼。'}
+else if(t<32){room();let glow=p(25,29);cat(478,439-45*glow+sin(t*4)*glow*9,1.85,0,orange,1,t>=28);table(480,392,680);let q=p(20,25)*3,f=q%1;if(q<3){pizza(480,357,1.55-.45*Math.floor(q));let y=345-118*f;poly('#ffc941',450,y,510,y,485,y-55);line('#b75b33',9,450,y,510,y);dot(483,y-18,8,'#ed6347')}
+if(glow){for(let i=0;i<44;i++){let a=i*2.4+t*1.4,r=glow*(125+i%8*27);let x=480+cos(a)*r,y=229+sin(a)*r*.72;line('#fff4a1',3,x-6,y,x+6,y);line('white',3,x,y-9,x,y+9)}c.globalAlpha=.8*Math.max(0,1-Math.abs(t-28)*2);box(0,0,960,540,'#fff9cf');c.globalAlpha=1}
+sub=t<25?'一口、兩口……連最後一片也吃光了！':t<28?'金光從桌上竄起，古老的傳承魔法甦醒了。':'「咦？我怎麼變成老闆了？」'}
+else if(t<43){room();cat(476+sin(t*1.7)*165,328,1.26,1,orange,1,true);cat(820,329,1.05,0,'#fff2de',-1);table(480,280,920);for(let i=0;i<4;i++)pizza(900-((t*106+i*225)%900),255,1.1);for(let i=0;i<4;i++)cat(100+i*237,470+sin(t*4+i)*6,1.01,0,['#f6ddb6','#bd9f99','#ec9563','#f7eacb'][i],i<2?1:-1);sub=t<36?'「我要經營這家店，讓每位旅人都能吃飽！」':'一年過去，森林裡的披薩店天天客滿。'}
+else if(t<50){room();cat(214,367,1.24,0,orange,1,true);table(218,319,383);for(let i=0;i<3;i++){let f=p(43+i*1.35,47+i*1.35);mouse(315+780*f,335+116*Math.min(1,f*4),1.1)}label('！',296,144+9*sin(t*7),70,'#b3372e');sub='「站住！那是明天要賣的披薩！」'}
+else{forest(220*(t-50),true);for(let i=0;i<3;i++)mouse(680+i*123+sin(t*3+i)*26,389+i*23,.88);for(let i=0;i<3;i++){let x=330-i*131+110*p(50,59);cat(x,401+i*22,1.1-i*.11,1,[orange,'#ecdac9','#9e95ac'][i],1,i===0);line('#482939',9,x+34,360+i*22,x+93,277+i*22+sin(t*10)*9);line('#f2ffff',6,x+48,340+i*22,x+93,277+i*22+sin(t*10)*9)}sub=t<55?'小貓勇士召集夥伴，沿著起司屑追進森林。':'「大家跟我來！一起把披薩搶回來！」';if(t>56){c.globalAlpha=p(56,57);box(212,56,536,92,'#192b34df',26);label('喵喵勇士・魔法披薩店',480,117,42);c.globalAlpha=1}}
+box(0,480,960,60,'#191624ed');label(sub,480,521,28);box(0,536,960*t/60,4,'#ffbe55')
+}
+let movieFrame,elapsed=0,playing=false,stamp=0;
+function replay(){
+cancelAnimationFrame(movieFrame);elapsed=0;playing=true;stamp=performance.now();
+modal('<canvas id="movie" width="960" height="540" style="width:100%;display:block;border-radius:12px;margin-bottom:14px"></canvas><button class="btn light" onclick="finishStory()">略過動畫，進入遊戲</button> <button class="btn" id="toggleFilm" onclick="toggleFilm()">暫停</button> <button class="btn gold" onclick="nextStory()">下一幕</button>','story');renderTutorial();movieFrame=requestAnimationFrame(showStory)}
+function showStory(now){
+if(modalType!=='story')return;
+if(playing&&!document.hidden)elapsed+=Math.max(0,Math.min(.25,(now-stamp)/1000));stamp=now;
+if(elapsed>=60)return finishStory();
+film($('movie').getContext('2d'),elapsed);if(playing)movieFrame=requestAnimationFrame(showStory)}
+function toggleFilm(){playing=!playing;$('toggleFilm').textContent=playing?'暫停':'繼續';cancelAnimationFrame(movieFrame);stamp=performance.now();if(playing)movieFrame=requestAnimationFrame(showStory)}
+function nextStory(){elapsed=[10,20,25,32,43,50,60].find(n=>n>elapsed+.01)||60;cancelAnimationFrame(movieFrame);stamp=performance.now();showStory(stamp)}
+function finishStory(){playing=false;cancelAnimationFrame(movieFrame);closeModal();s.intro=true;s.sawMovie=true;save();renderTutorial()}
+const lessons=[['歡迎來到魔法披薩店','跟著手指點魔法烤箱，戴護目鏡的橘貓就會走去烤披薩。','oven'],['取出餐點','等烤箱完成後，點擊出餐檯拿取披薩。','counter'],['服務顧客','點擊有點餐泡泡的顧客餐桌，將披薩送給牠。','tables'],['準備遠征','點擊上方「出征」，查看可挑戰的森林關卡。','nav'],['開啟關卡','點「查看敵情」閱讀對策，教學戰鬥不扣食材。','stages'],['召喚勇士','點擊下方任一位可出陣的勇士。','deploy'],['升級戰鬥補給','教學中敵人暫停前進。等補給足夠，按「升級補給」。','supplyUpgrade'],['發射披薩飛彈','按「飛彈」攻擊鼠兵，戰鬥就會開始。','missile'],['勝利後培養勇士','打贏第一關後，升級一名勇士。','nav'],['探索扭蛋','進入扭蛋頁，使用免費教學召喚。','nav'],['編入新勇士','前往「勇士」，找到普通級的流浪槍兵，按「編入隊伍」。','heroGrid'],['派新勇士上場','點「出征」進入免費演練，派流浪槍兵上場。','deploy']];
+function guideMenu(){
+if(s.tut<12&&!practicing){modal('<h2>新手教學 '+guideNumber()+' / 15</h2><p>'+$('tutorial').textContent.split(' · ').slice(1).join(' ')+'</p><p>完成目前的操作，下一步就會解鎖。進度會自動儲存。</p><button class="btn gold" onclick="closeModal()">繼續教學</button>');return}
+if(battle){modal('<h2>戰鬥教學</h2><p>戰鬥已暫停。先點下方勇士出陣，等補給回復再升級。升級需花費補給上限的 20%。</p><p>敵人聚集時，花 25 補給發射披薩飛彈。勇士按鈕會顯示冷卻時間或缺少的補給。</p><button class="btn" onclick="closeModal()">繼續戰鬥</button>');return}
+modal('<h2>新手教學</h2><p>'+(s.tut<lessons.length?'目前進度 '+guideNumber()+'／15　'+lessons[s.tut][0]:'從烤第一份披薩到編入新勇士，親自派牠上場。')+'</p><p>重練使用獨立的練習存檔，結束後會回到原本的遊戲進度。</p><button class="btn gold" onclick="restartTutorial()">從頭練習</button> <button class="btn light" onclick="closeModal();renderTutorial()">'+(s.tut<lessons.length?'繼續教學':'返回遊戲')+'</button>')}
+function exitPractice(){location.reload()}
+function cookingLesson(){return s.tut===3&&(s.cookStep||0)<3}
+function guideNumber(){return s.tut+1+(s.tut<3?0:s.tut===3?s.cookStep||0:3)}
+function allowedPage(t){
+ if(cookingLesson())return t==='shop'||(!s.cookStep&&t==='upgrades');
+ if(s.tut>=12)return true;
+ if(s.tut===10)return t==='heroes';
+ if(s.tut===11)return t==='battle'||(!battle&&t==='heroes');
+ if(s.tut<=2)return t==='shop';
+ if(s.tut===3)return t==='shop'||t==='battle';
+ if(s.tut<8||battle)return t==='battle';
+ if(s.tut===8)return t==='heroes';
+ return t==='heroes'||t==='gacha'
+}
+function step(n){if(s.tut===n){s.tut++;save();renderTutorial();if(s.tut===lessons.length)toast('🎉 新手教學完成！自由探索吧！')}}
+function guidanceDone(){return s.tut>=12||(s.tut===11&&battle?.drill&&battle.sent)}
+function syncGuideControls(){
+ $('pad').hidden=!!guidanceDone()&&!s.showPad;
+ if(guidanceDone()){
+ $('handGuide').hidden=true;
+ lit?.classList.remove('lessonFocus');lit=null;guideKey=''
+ }
+}
+function renderTutorial(){syncGuideControls();document.querySelectorAll('#modal button').forEach(btn=>{if(s.tut===8&&!battle&&modalType==='result'&&btn.textContent==='返回關卡')btn.hidden=true});document.querySelectorAll('.nav button').forEach(e=>{const t=e.dataset.tab;e.classList.toggle('hidden',!allowedPage(t))});document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));const el=$('tutorial');if(practicing&&s.tut>=lessons.length){el.innerHTML='<h3>十五個步驟都完成了！</h3><button class="btn gold" onclick="exitPractice()">返回原存檔</button>';el.classList.add('on');return}if(!s.intro||s.tut>=lessons.length||modalType==='story'){el.classList.remove('on');return}let [title,desc,target]=lessons[s.tut];if(s.tut>=4&&s.tut<=7&&!battle&&current!=='battle'){desc='先點上方「出征」，再查看敵情並確認出征。';target='nav'}
+if(s.tut>=5&&s.tut<=7&&!battle&&current==='battle'){desc='請先查看敵情並確認出征，進入戰場後繼續練習。';target='stages'}
+if(cookingLesson()){
+ const tasks=[['研發起司披薩',current==='upgrades'?'按下「免費研發起司披薩」，這次不扣稀有食材。':'前往「升級」，學習研發第一個新口味。'],['更換今日主打','在「今日主打」點選起司，下一爐就會烤出起司披薩。'],['烤出新口味',baking?'等待起司披薩出爐，完成後即可出征。':'點擊魔法烤箱，親手烤一份起司披薩。']];
+ [title,desc]=tasks[s.cookStep||0]
+}
+if(s.tut===8&&battle){title=battle.reinforce?'鼠王登場 · 派兵增援':'守住基地，攻破鼠巢';desc=battle.reinforce?'鼠王的震退波把勇士推回來了！戰鬥已暫停，請再派一名勇士增援。':battle.boss?'先擊敗鼠王，再摧毀鼠巢。有些鼠王在開戰時就會現身。':'派勇士攻擊鼠巢，引出鼠王。登場時會震退全隊，記得預留補給。';target='deploy'}
+if(s.tut===8&&!battle&&current==='heroes'){desc='選擇一名已取得的勇士，按金色「升級」按鈕。';target='heroGrid'}
+if(s.tut===9&&current==='gacha'){desc='按「免費教學召喚」取得新勇士，接著練習編隊。';target='gacha'}
+if(s.tut===10&&current==='heroes')desc='在「普通」分類找到流浪槍兵，點牠的「編入隊伍」。';
+if(s.tut===11&&battle)desc=battle.sent?'流浪槍兵正在接近練習目標！':'點下方「流浪槍兵」消耗 27 補給，讓牠出陣。';
+el.innerHTML='<h3>'+(practicing?'練習模式':'新手教學')+' '+guideNumber()+'/15'+' · '+title+'</h3><p>'+desc+'</p>'+(practicing?'<button class="btn light" onclick="exitPractice()">退出練習</button>':'');el.classList.add('on');guideKey=''}
+function restartTutorial(){if(!practicing&&s.tut<12)return;
+if(battle)return guideMenu();closeModal();save();practicing=true;s=fresh();s.intro=s.sawMovie=true;
+rankFilter=0;bag=[];rack=[];ovenDish=0;helperOn=false;player.job=null;player.x=null;baking=ready=hand=0;spawnWait=10;guests=[];worker.carry=false;worker.table=-1;addGuest();$('gachaResults').innerHTML='';tab('shop');window.scrollTo?.(0,0)}
+function tab(t){stopWalk();if(!allowedPage(t))return toast('請先完成目前的教學');if(battle&&t!=='battle')return toast('請先完成或撤退目前戰鬥');if(s.tut===3&&!cookingLesson()&&t==='battle')step(3);current=t;if(s.tut===10)rankFilter=0;if(t==='battle'&&s.tut===11&&!battle)beginDrill();document.querySelectorAll('.scene').forEach(e=>e.classList.toggle('active',e.id===t));document.querySelectorAll('.nav button').forEach(e=>e.classList.toggle('active',e.dataset.tab===t));render();renderTutorial()}
+function switchPad(){s.showPad=!s.showPad;syncGuideControls();save();closeModal()}
+function help(){modal('<h2>披薩店操作說明</h2><p>🔥 烤箱製作披薩 → 🍕 出餐檯取餐 → 點擊餐桌送餐。每份消耗1食材。</p><p><i class="pic n35"></i> 一般：1份餐點／正常耐心。<br><i class="pic n36"></i> 大胃：2份餐點／高收益。<br><i class="pic n37"></i> VIP：1份餐點／額外小費。<br><i class="pic n38"></i> 急性子：1份餐點／等待較短。</p><p>在升級頁可聘請一名小幫手，再次升級能提高走速及製作速度。關卡入場庫存與戰鬥補給獨立計算。</p>'+(s.tut>=12?'<p>點地板或使用鍵盤方向鍵、WASD 移動。</p><button class="btn light" onclick="switchPad()">'+(s.showPad?'收起':'顯示')+'方向按鈕</button> ':'')+'<button class="btn" onclick="closeModal()">我知道了</button>')}
+function restock(){let cost=30;if(s.gold<cost){if(s.stock<1){s.stock=2;save();resources();return toast('收到 2 份應急食材')}return toast('店金不足，需要30')};s.gold-=cost;s.stock+=10;save();renderShop();resources();toast('補充10份食材')}
+function bake(auto=false){if(s.tut===3&&(!cookingLesson()||s.cookStep!==2))return;if(baking>0){if(!auto)toast('烤箱正在製作中');return}if(s.tut===12&&s.stock<=0){if(!auto)toast('食材不足，請點倉庫補貨');return}if(ready>=3+s.oven){if(!auto)toast('出餐檯已滿');return}ovenDish=selected();if(s.tut===12)s.stock--;bakeTotal=Math.max(1.5,4.5-(s.oven-1)*.5)/(auto?1+.16*(s.helper-1):1);baking=bakeTotal;save();if(!auto)step(0);resources()}
+function pickup(){if(s.tut===0)return toast("請先點擊魔法烤箱");if(ready<1)return toast('尚無完成餐點');if(hand>=3)return toast('手上已拿滿');bag.push(rack.splice(Math.max(0,rack.indexOf(selected())),1)[0]??0);hand++;ready--;step(1);renderShop()}
+const types=[['一般','🐱',1,1,55],['大胃','😺',2,1.1,72],['VIP','😻',1,2.2,65],['急性子','😼',1,1.4,35]];
+function addGuest(){if(guests.filter(Boolean).length>=s.tables)return;let i=guests.findIndex(x=>!x);if(i<0)i=guests.length;if(i>=s.tables)return;let type=s.tut<3?0:(Math.random()<.65?0:1+Math.floor(Math.random()*3));let [name,icon,n,m,time]=types[type];guests[i]={flavor:selected(),name,icon,need:n,total:n,m,time,max:time};}
+const menu=[
+ ['🐟','鮪魚',0,'經典口味'],
+ ['🧀','起司',8,'基地生命 +300'],
+ ['🍄','野菇',12,'每秒補給 +4'],
+ ['🌶️','辣椒',16,'勇士攻擊 +25%'],
+ ['🍍','鳳梨',20,'飛彈冷卻 12 → 7 秒'],
+ ['🦐','海鮮',24,'勇士生命 +40%']
+];
+const unlocked=()=>Math.min(s.recipe,menu.length-1);
+const selected=()=>s.tut<12?(s.cookStep>=2?1:0):Math.min(s.flavor??unlocked(),unlocked());
+const dish=f=>menu[f][0]+menu[f][1];
+const price=f=>18+s.recipe*5+menu[f][2];
+let ovenDish=0,rack=[],bag=[];
+function chooseDish(i){
+ if(cookingLesson()&&s.cookStep===1&&i===1){s.flavor=1;s.cookStep=2;save();renderShop();renderTutorial();return}
+ if(i<0||i>unlocked()||s.tut<12)return;
+ s.flavor=i;save();renderShop()
+}
+function kitchen(){
+ let el=$('flavors');el.hidden=!unlocked()||(s.tut<12&&!(s.tut===3&&s.cookStep));if(el.hidden)return;
+ let f=selected(),key=[f,s.recipe,JSON.stringify(s.meals)].join('-');
+ if(el.dataset.key===key)return;el.dataset.key=key;
+ el.innerHTML='<strong>今日主打</strong><div class="choices">'+menu.slice(0,unlocked()+1).map((a,i)=>'<button class="taste" id="taste'+i+'" aria-pressed="'+(i===f)+'" onclick="chooseDish('+i+')">'+dish(i)+' · 🪙'+price(i)+'</button>').join('')+'</div><div>新客人會點主打口味。送對每份多賺 5 店金，其他口味也能送。</div>'+(f?'<b>售出一份可備一份戰餐 · '+menu[f][3]+'（已備 '+(s.meals?.[f]||0)+' 份）</b>':'')
+}
+function recipe(){
+ if(cookingLesson()&&!s.cookStep&&current==='upgrades'){
+ s.recipe=Math.max(1,s.recipe);s.cookStep=1;s.flavor=0;save();tab('shop');toast('起司披薩已解鎖！請選為今日主打。');return
+ }
+ if(s.tut<12||unlocked()===menu.length-1)return;
+ if(s.rare<3)return toast('稀有食材不足，需要3份');
+ s.rare-=3;s.recipe++;s.flavor=unlocked();save();resources();renderUpgrades();
+ modal('<h2>'+dish(s.flavor)+'披薩已上架</h2><p>已選為今日主打，下一爐就能製作。每份售價 '+price(s.flavor)+' 店金起。</p><p>每賣一份就備好一份戰餐，出征時可選用「'+menu[s.flavor][3]+'」。</p><button class="btn gold" onclick="closeModal();tab(\'shop\')">回店烤披薩</button>')
+}
+function serve(i,auto=false){
+ let g=guests[i];if(!g)return;
+ let f;
+ if(auto){if(!worker.carry)return;worker.carry=false;f=worker.flavor??0}
+ else{if(hand<=0)return toast('先到出餐檯取餐');hand--;f=bag.splice(Math.max(0,bag.indexOf(g.flavor)),1)[0]??0;step(2)}
+ let match=unlocked()>0&&f===g.flavor;
+ let gain=Math.round((price(f)+(match?5:0))*g.m);
+ g.need--;if(!g.need)guests[i]=null;
+ if(s.tut===12){
+ s.gold+=gain;
+ if(f){s.meals??={};s.meals[f]=(s.meals[f]||0)+1}
+ toast(dish(f)+' 🪙 +'+gain+(match?' · 口味吻合':'')+(f?' · 戰餐 +1':''))
+ }else toast('送餐成功！教學完成後發放物資');
+ save();resources();renderShop()
+}
+function mealPicker(){
+ if(!unlocked()||s.tut<12)return '';
+ return '<div class="intel"><strong>出征戰餐 · 本場限選一份</strong><p>售出新品就能備餐，確認出征時才扣除。</p><select id="mealChoice" aria-label="本場戰餐"><option value="0">不使用戰餐</option>'+menu.slice(1,unlocked()+1).map((a,j)=>'<option value="'+(j+1)+'" '+(s.meals?.[j+1]?'':'disabled')+'>'+dish(j+1)+' ×'+(s.meals?.[j+1]||0)+'　'+a[3]+'</option>').join('')+'</select></div>'
+}
+const worker={x:null,y:null,carry:false,task:'待命',table:-1};
+const player={job:null,x:null,y:null,dir:1,clock:0};
+const held=new Set(),arrows={w:[0,-1],a:[-1,0],s:[0,1],d:[1,0],arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]};
+function canWalk(){return current==='shop'&&!modalType&&!document.hidden}
+function stopWalk(){held.clear();player.point=null;player.job=null}
+function manual(key){player.job=null;player.point=null;held.add(key)}
+window.addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();if(!Object.hasOwn(arrows,k)||e.ctrlKey||e.altKey||e.metaKey||!canWalk()||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ e.preventDefault();manual(k)
+});
+window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));
+window.addEventListener('blur',stopWalk);
+document.addEventListener('visibilitychange',stopWalk);
+document.querySelectorAll('[data-move]').forEach(btn=>{
+ btn.addEventListener('pointerdown',e=>{if(!canWalk())return;e.preventDefault();btn.setPointerCapture(e.pointerId);manual(btn.dataset.move);nudge(btn.dataset.move)});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(type,()=>held.delete(btn.dataset.move))
+});
+function bounds(){
+ const r=$('room').getBoundingClientRect(),a=$('counter').getBoundingClientRect(),t=$('tables').getBoundingClientRect();
+ return {r,left:35,right:r.width-35,top:a.bottom-r.top+40,bottom:t.bottom-r.top-6}
+}
+function nudge(k){
+ if(player.x==null)return;const b=bounds(),[x,y]=arrows[k];
+ player.x=clamp(player.x+x*10,b.left,b.right);player.y=clamp(player.y+y*10,b.top,b.bottom);if(x)player.dir=x
+}
+$('room').addEventListener('click',e=>{
+ if(!canWalk()||e.target.closest('.station,.floorbar,.wall,#pad')||e.target.closest('.table')?.querySelector('.guest'))return;
+ const b=bounds();stopWalk();player.point={x:clamp(e.clientX-b.r.left,b.left,b.right),y:clamp(e.clientY-b.r.top,b.top,b.bottom)}
+});
+
+function goChef(job){
+if(typeof job==="number"&&!guests[job])return;
+if(s.tut<12&&!((cookingLesson()&&s.cookStep===2&&job==='oven')||(s.tut===0&&job==='oven')||(s.tut===1&&job==='counter')||(s.tut===2&&typeof job==='number')))return toast(lessons[s.tut][1]);
+ if(typeof job==='number'&&!guests[job])return;
+ if(typeof job==='number'&&!hand)return toast('先到出餐檯拿披薩');
+ if(job==='oven'&&baking)return toast('烤箱正在製作中');
+ stopWalk();player.job=job;player.guest=guests[job];
+}
+function moveChef(dt){
+ const canvas=$('owner'),room=$('room').getBoundingClientRect(),middle=$('counter').getBoundingClientRect(),j=player.job;
+ const base=middle.bottom-room.top+(room.width<600?71:85);
+ if(player.x===null){player.x=room.width*.37;player.y=base}
+ let table=typeof j==='number',target=table?$('tables').children[j]:$(j||'counter');
+ if(!target){player.job=null;return}
+ const r=target.getBoundingClientRect();
+ let x=r.left-room.left+r.width*(table?.79:.5),y=table?r.bottom-room.top-34:base;
+ let stride=dt*clamp(room.width*.49,205,420);
+ if(j===null){
+ const b=bounds();let ax=0,ay=0;
+ for(const k of held){ax+=arrows[k][0];ay+=arrows[k][1]}
+ const size=Math.hypot(ax,ay)||1;
+ x=clamp(player.point?.x??(player.x+ax*stride/size),b.left,b.right);
+ y=clamp(player.point?.y??(player.y+ay*stride/size),b.top,b.bottom)
+ }
+ x=clamp(x,35,room.width-35);
+ let dx=x-player.x,dy=y-player.y,d=Math.hypot(dx,dy),v=dt*clamp(room.width*.49,205,420);
+ if(Math.abs(dx)>2)player.dir=Math.sign(dx);
+ if(d>v){player.x+=dx*v/d;player.y+=dy*v/d}
+ else if(j===null){player.x=x;player.y=y;player.point=null}
+ else if(j!==null){player.job=null;if(table){if(guests[j]===player.guest)serve(j);else toast('客人已離開，披薩留在手上')}else if(j==='oven')bake();else if(j==='counter')pickup();else restock()}
+ canvas.style.left=player.x+'px';canvas.style.top=player.y+'px';
+ player.clock+=dt;film(canvas.getContext('2d'),player.clock,{walk:d>.1?1:0,dir:player.dir,hand});
+ $('ownerState').textContent=j===null?(d>.1?'自由移動':hand?'等待送餐':'店長待命'):table?'送往第 '+(j+1)+' 桌':{oven:'前往烤箱',counter:'前往取餐',stock:'前往倉庫'}[j];
+}
+function walk(dt){
+ const el=$('runner');el.hidden=!s.helper;if(!s.helper)return;
+ el.classList.remove('moving');const room=$('room').getBoundingClientRect(),counter=$('counter').getBoundingClientRect(),oven=$('oven').getBoundingClientRect();
+ let x=counter.left-room.left+counter.width/2,y=counter.bottom-room.top+49;
+ if(worker.x===null){worker.x=x;worker.y=y}
+ let i=worker.table;if(!guests[i])i=worker.table=guests.findIndex(Boolean);
+ let active=helperOn&&s.tut>=12&&i>=0&&player.job!==i&&!(hand&&guests.filter(Boolean).length===1);
+ worker.task='待命';
+ if(active&&worker.carry){let r=$('tables').children[i].getBoundingClientRect();x=r.left-room.left+r.width*.22;y=r.bottom-room.top-38;worker.task='送餐'}
+ else if(active&&ready>0&&player.job!=='counter'){worker.task='取餐';x+=Math.min(55,counter.width*.32)}
+ else if(active){x=oven.left-room.left+oven.width*.75;worker.task=baking?'烤製中':s.stock?'前往烤箱':'缺食材'}
+ let d=Math.hypot(x-worker.x,y-worker.y),v=dt*(59+s.helper*7);
+ if(d>v&&helperOn){worker.x+=(x-worker.x)*v/d;worker.y+=(y-worker.y)*v/d;el.classList.add('moving')}
+ else if(active&&helperOn){worker.x=x;worker.y=y;if(worker.carry){serve(i,true);worker.table=-1}else if(ready&&player.job!=='counter'){worker.flavor=rack.splice(Math.max(0,rack.indexOf(guests[i].flavor)),1)[0]??0;ready--;worker.carry=true}else if(!baking&&s.stock&&player.job!=='oven'&&!ready)bake(true)}
+ el.style.left=worker.x+'px';el.style.top=worker.y+'px';$('tray').textContent=worker.carry?menu[worker.flavor??0][0]:'';
+}
+function toggleHelper(){helperOn=!helperOn;renderShop()}
+function renderShop(){kitchen();$('runner').hidden=!s.helper;$('helperState').hidden=!s.helper;$('ovenText').textContent=baking>0?dish(ovenDish)+' '+Math.ceil(baking)+' 秒':'烤'+dish(selected())+'披薩';$('ovenBar').style.width=(baking>0?(1-baking/bakeTotal)*100:0)+'%';$('counterText').textContent='待取 '+ready+' 份 '+rack.map(i=>menu[i][0]).join('');$('stockText').textContent=s.tut<12?'完成教學後開放':'庫存 '+s.stock+'｜30金補10份';$('hand').textContent='店長手上 '+hand+' 份 '+bag.map(dish).join(' ');$('helperButton').hidden=!s.helper;$('helperButton').textContent=helperOn?'休息':'上工';$('helperState').textContent=!s.helper?'可至升級頁聘請店員':!helperOn?'店員休息中':'店員 Lv.'+s.helper+' · '+worker.task;let html='';for(let i=0;i<s.tables;i++){let g=guests[i];html+='<button class="table" onclick="goChef('+i+')" title="'+(g?g.name+' 顧客':'空桌')+'">'+(g?'<div class="bubble"><b>'+g.name+'</b><br>'+dish(g.flavor??0)+'×'+g.need+'</div><div class="guest">'+pic(35+Math.max(0,types.findIndex(v=>v[0]===g.name)))+'</div>':'')+'<div class="desk">'+(g?'🍽️':'🌷')+'</div><div class="pat"><i style="width:'+(g?100*g.time/g.max:0)+'%;background:'+(g&&g.time/g.max<.25?'#ee7059':'#72d69c')+'"></i></div><small>'+ (g?Math.ceil(g.time)+'秒':'空桌')+'</small></button>'}let box=$('tables'),signature=guests.map(g=>g?g.name+g.need+g.flavor:'-').join('|')+'#'+s.tables;if(box.dataset&&box.dataset.sig!==signature){box.innerHTML=html;box.dataset.sig=signature}else if(box.querySelectorAll){box.querySelectorAll('.table').forEach((e,i)=>{let g=guests[i];if(g){let bar=e.querySelector('.pat i');bar.style.width=(100*g.time/g.max)+'%';bar.style.background=g.time/g.max<.25?'#ee7059':'#72d69c';e.querySelector('small').textContent=Math.ceil(g.time)+'秒'}})}else box.innerHTML=html}
+const mice=[
+['🦷','偷糧小鼠','近身咬擊，每三擊連咬兩下。','讓守護小貓先上場扛傷。',75,12,6,6,.95],
+['💨','疾風鼠','跑得快，首次撞擊傷害加倍。','預留補給，提早派前排攔截。',65,10,5,11,.75],
+['🏹','松果射手','躲在後排，隔著前線發射松果。','等射手靠近前排時用披薩飛彈。',76,18,21,5,1.45],
+['❄️','寒霜鼠','冰針使目標移速降低 55%，持續 3 秒。','遠攻勇士能隔著冰凍區進攻。',90,15,16,5,1.5],
+['🛡️','鐵桶鼠','用盾牌撞人，每三擊擊退目標，受到勇士攻擊時減傷 45%。','用不受盾牌減傷的披薩飛彈。',145,19,6,4,1.35],
+['💣','爆彈鼠','投擲炸彈，波及目標附近的勇士。','錯開出兵時間，避免勇士擠在一起。',105,26,15,4,2.2],
+['👑','糧倉鼠王','每三擊震退周圍勇士。','預留補給。',350,32,8,4,1.4]]
+const kings=[
+ ['林地鼠王','🌿','勇士首次碰塔','重爪每三擊震退前線。',170,15,5,1.5,'tower'],
+ ['疾風鼠王','🌪️','開戰登場','跑得快，首次衝撞造成雙倍傷害。',235,19,8,1.15,'open'],
+ ['糧倉鼠王','🛡️','勇士首次碰塔','每三擊震退前線並波及附近勇士。',340,26,4,1.55,'tower'],
+ ['冰河鼠王','❄️','開戰登場','冰爪使目標緩速 3 秒。',320,27,4,1.4,'open'],
+ ['熔岩鼠王','🔥','勇士首次碰塔','每兩擊引爆附近地面，造成範圍傷害。',410,30,4,1.65,'tower']
+];
+function bossInfo(i){
+ const k=kings[i];
+ return '<div class="intel"><strong>'+(k?k[1]+' '+k[0]+' · '+k[2]:'🔮 鼠族管理員 · 開戰登場')+'</strong><p>'+(k?k[3]+' 擊敗鼠王後才能摧毀鼠巢。':'管理員開場召喚第一隻鼠王，之後每 14 秒再召喚一隻，次數不限。可將飛彈瞄準管理員。管理員倒下，所有鼠王一起消失，普通鼠兵仍會繼續進攻。')+'</p><small>每隻鼠王登場時都會震退場上勇士。先留一點補給，震退後再增援。</small></div>'
+}
+function bossFlash(b,msg,fall=false){
+ b.alert=msg;b.alertEnd=b.time+2;
+ const burst=document.createElement('div');burst.className=fall?'bossWave fall':'bossWave';$('field').append(burst);setTimeout(()=>burst.remove(),850)
+}
+function summonKing(b,j){
+ const k=kings[j],m=b.i===5?2:b.m,hp=Math.round(k[4]*m);
+ b.boss=true;b.count=(b.count||0)+1;
+ b.units.push({side:-1,kind:6,king:j,boss:true,x:82,hp,max:hp,atk:k[5]*m,range:7,speed:k[6],delay:k[7],cd:.65,attack:false,icon:'🐀'});
+ for(const u of b.units)if(u.side===1&&u.hp>0){
+ u.origin=u.x;u.x=Math.max(9,u.x-19);u.land=b.time+.55;u.attack=false;u.cd=Math.max(u.cd,.6)
+ }
+ bossFlash(b,k[1]+' '+k[0]+' 登場！震退波');
+ if(s.tut===8&&b.i===0){b.reinforce=true;renderTutorial();save()}
+}
+function openBoss(b){
+ if(b.i===5){
+ b.units.push({side:-1,kind:6,manager:true,icon:'🧙',x:88,hp:1450,max:1450,atk:0,speed:0,range:0,cd:0});
+ b.nextKing=14;b.focus=true;summonKing(b,0)
+ }else if(kings[b.i].at(-1)==='open')summonKing(b,b.i)
+}
+function manager(b){return b.units.find(w=>w.manager&&w.hp>0)}
+function collapse(b){
+ if(b.i!==5||b.fallen||manager(b))return;
+ b.fallen=true;b.nextKing=null;b.focus=false;
+ for(const w of b.units)if(w.boss)w.hp=0;
+ bossFlash(b,'管理員倒下！所有鼠王消失',true)
+}
+function siege(b,damage){
+ if(!b.boss&&kings[b.i]?.at(-1)==='tower')summonKing(b,b.i);
+ b.enemy=Math.max(b.units.some(w=>(w.boss||w.manager)&&w.hp>0)?1:0,b.enemy-damage)
+}
+function switchAim(){if(battle&&manager(battle)){battle.focus=!battle.focus;renderCombat()}}
+function bossHUD(b){
+ const el=$('kingStatus'),aim=$('aimManager'),m=manager(b),alive=b.units.filter(w=>w.boss&&w.hp>0);
+ aim.hidden=!m;el.hidden=!!b.drill;
+ if(b.drill)return;
+ if(m)aim.textContent=b.focus?'🎯 飛彈瞄準管理員 · 切換':'🎯 飛彈瞄準前線 · 切換';
+ let txt=m?'管理員 '+Math.ceil(m.hp)+' / '+m.max+'　鼠王 ×'+alive.length+'　下次召喚 '+Math.ceil(Math.max(0,b.nextKing-b.time))+' 秒':b.fallen?'管理員已倒下 · 摧毀鼠巢':alive.length?kings[alive[0].king][0]+'　'+Math.ceil(alive[0].hp)+' / '+alive[0].max:b.boss?'鼠王已擊敗 · 摧毀鼠巢':'勇士首次碰塔會引出鼠王';
+ el.textContent=txt;
+ if(b.alertEnd>b.time)$('battleTitle').textContent=b.alert
+}
+
+function canEnter(i){
+ if(!Number.isInteger(i)||i<0||i>=stagesData.length)return false;
+ for(let j=0;j<i;j++)if(!s.cleared.includes(j))return false;
+ return true
+}
+function renderStages(){$('retreat').textContent=s.tut<12?'重練戰鬥':'返回關卡';
+$('retreat').classList.toggle('hidden',!battle||!!battle.drill);$('stages').classList.toggle('hidden',!!battle);$('combat').classList.toggle('hidden',!battle);if(battle)return;
+$('stages').innerHTML=stagesData.filter((_,i)=>canEnter(i)&&(s.tut>=12||i===0)).map(([name,em,need],i)=>'<div class="card stage"><div class="big">'+em+'</div><div><h3>'+name+'</h3><p>'+(s.tut<12?'教學免費':'🌾 '+need)+'　'+(s.cleared.includes(i)?'已通關 · 一般獎勵':'尚未通關 · 首勝獎勵')+'</p></div><button class="btn" onclick="brief('+i+')">查看敵情</button></div>').reverse().join('')}
+function brief(i){
+if(!canEnter(i))return;let list=[i,...Array.from({length:i},(_,j)=>j)];
+modal('<h2>'+stagesData[i][0]+' · 戰前情報</h2><p>'+(s.tut<12?'教學戰鬥免入場費':'確認出征才消耗 '+stagesData[i][2]+' 份庫存')+'</p>'+bossInfo(i)+mealPicker()+list.map(j=>'<div class="intel"><strong>'+mice[j][0]+' '+mice[j][1]+(!s.cleared.includes(i)&&(j===i||j===6&&i===2)?' · 新敵人':'')+'</strong><p>'+mice[j][2]+'</p><small>對策　'+mice[j][3]+'</small></div>').join('')+'<button class="btn light" onclick="closeModal()">返回準備</button> <button class="btn gold" onclick="startBattle('+i+')">確認出征</button>')}
+function startBattle(i){if(battle||!canEnter(i)||s.tut<12&&(s.tut!==4||i!==0))return;let meal=s.tut===12?Number($('mealChoice')?.value||0):0;if(meal&&(!s.meals?.[meal]||meal>unlocked()))return toast('戰餐不足');closeModal();let [name,em,need,m,hp]=stagesData[i];if(s.tut===12&&s.stock<need)return toast('入場食材不足，請先補貨');if(!s.team.length)return toast('先編入至少一位勇士');if(s.tut===12)s.stock-=need;if(meal)s.meals[meal]--;let base=meal===1?1000:700;battle={meal,i,name,m,hp,enemy:hp,home:base,maxHome:base,supply:48,cap:100,rate:meal===2?12:8,lvl:1,units:[],time:0,spawn:2,wave:0,missile:0,cool:{},boss:false};openBoss(battle);mountTeam();step(4);save();renderStages();renderCombat();resources();renderTutorial()}
+function mountTeam(){$('mealLive').hidden=!battle.meal;if(battle.meal)$('mealLive').textContent=dish(battle.meal)+'戰餐 · '+menu[battle.meal][3];$('deploy').innerHTML=s.team.map(id=>'<button class="unitbtn" id="call'+id+'" onclick="deploy('+id+')"><span>'+pic(id)+'</span>'+heroData[id][0]+'<small>Lv.'+s.owned[id]+' · ⚡'+unitStats(id).cost+'</small><em id="cd'+id+'"></em></button>').join('')}
+function unitStats(id){let h=heroData[id],lv=s.owned[id]||1;return{hp:h[4]*(1+(lv-1)*.085)*(battle?.meal===5?1.4:1),atk:h[5]*(1+(lv-1)*.075)*(battle?.meal===3?1.25:1),cost:h[6],range:id>=13?extra[id-13][7]:id===2||id===5||id===7?17:7,speed:id===1||id===6?10:6.5}}
+function beginDrill(){
+ battle={drill:true,name:'出陣演練',i:0,m:1,hp:100,enemy:100,home:700,maxHome:700,supply:48,cap:100,rate:8,lvl:1,units:[],time:0,spawn:9999,wave:0,missile:0,cool:{},boss:false};
+ mountTeam();enemySpawn(battle);Object.assign(battle.units[0],{x:35,icon:'🎯',speed:0,atk:0});
+ $('mealLive').hidden=false;$('mealLive').textContent='免費演練 · 點下方流浪槍兵，讓牠攻擊靶子';
+}
+function drillTick(b,dt){
+ if(!b.sent)return;
+ const a=b.units.find(u=>u.side===1&&u.id===12),target=b.units[0];if(!a)return;
+ b.time+=dt;a.x=Math.min(target.x-a.range,a.x+a.speed*dt);
+ if(a.x<target.x-a.range)return;
+ if(!a.attack){a.attack=true;strike(a,target,[target],b);a.fx=tales[12][1];a.until=b.time+.8;b.done=b.time+.8}
+ if(b.time<b.done)return;
+ battle=null;
+ if(!s.welcome){s.welcome=true;s.gold+=300;s.training+=260;s.stock+=30;s.rare+=3;s.gems+=30}
+ step(11);resources();renderStages();renderGacha();
+ if(!practicing)modal('<h2>流浪槍兵出陣成功！</h2><p>新手教學完成。之後抽到新勇士，也要先編入隊伍，再點戰場下方的角色按鈕。</p><h2>💎 30 顆扭蛋石</h2><p>店金 300　勇士金 260　食材 30　稀有食材 3</p><button class="btn gold" onclick="closeModal();tab(\'shop\')">開始自由冒險</button>','graduation')
+}
+function deploy(id){if(battle?.drill&&(id!==12||battle.sent))return toast('請讓流浪槍兵完成演練');if(s.tut===6||s.tut===7)return toast(lessons[s.tut][1]);if(!battle||!s.team.includes(id))return;let b=battle,u=unitStats(id);if(b.cool[id]>0)return toast('再等 '+b.cool[id].toFixed(1)+' 秒即可出陣');if(b.supply<u.cost)return toast('還差 '+Math.ceil(u.cost-b.supply)+' 補給');b.supply-=u.cost;b.cool[id]=2.6;b.units.push({side:1,id,x:10,hp:u.hp,max:u.hp,atk:u.atk,range:u.range,speed:u.speed,cd:0,icon:heroData[id][1],attack:false});if(b.reinforce){b.reinforce=false;b.alertEnd=0;renderTutorial();save()}if(b.drill){b.sent=true;renderTutorial()}step(5);renderCombat()}
+function upgradeSupply(){if(battle?.drill||battle?.reinforce)return;if(s.tut===7)return toast("請先發射飛彈");if(s.tut===5)return toast("先點一位勇士出陣");if(!battle)return;let b=battle,c=Math.ceil(b.cap*.2);if(b.supply<c)return toast('補給不足');b.supply-=c;b.lvl++;b.cap+=50;b.rate+=3;step(6);renderCombat()}
+function missile(){if(battle?.drill||battle?.reinforce)return;if(s.tut<7)return toast("先完成召喚與補給升級");if(!battle||battle.missile>0)return;let b=battle;if(b.supply<25)return toast('披薩飛彈需要25補給');b.supply-=25;b.missile=b.meal===4?7:12;let targets=b.units.filter(u=>u.side===-1&&u.hp>0);let x=b.focus&&manager(b)?manager(b).x:targets.length?Math.min(...targets.map(u=>u.x)):90;targets.forEach(u=>{if(Math.abs(u.x-x)<25)u.hp-=120+b.lvl*15});if(!targets.length){if(!b.boss&&kings[b.i]?.at(-1)==="tower")b.enemy=Math.max(1,b.enemy-55);else siege(b,55)}collapse(b);b.units=b.units.filter(w=>w.hp>0);let f=document.createElement('div');f.className='flash';f.style.left=x+'%';f.textContent='🍕💥';$('field').append(f);setTimeout(()=>f.remove(),650);step(7);renderCombat()}
+function enemySpawn(b,boss=false){
+const kind=boss?6:(b.i-(b.wave++%(b.i+1))),[badge,name,desc,tip,h,a,range,speed,delay]=mice[kind],hp=h*b.m;
+b.units.push({side:-1,kind,x:90,hp,max:hp,atk:a*b.m,range,speed,delay,cd:0,icon:boss?'🐀':'🐭',boss,attack:false})}
+function strike(u,v,foes,b){
+const n=u.hits=(u.hits||0)+1,third=n%3===0,id=u.id,k=u.kind;
+let power=u.atk,splash=0,push=0,fx='';
+if(u.side<0){
+fx=['咬擊','衝撞','松果箭','冰針','盾撞','爆彈','重爪'][k];
+if(k===0&&third||k===1&&n===1)power*=2;
+if(k===3)v.slow=b.time+3;
+if(k===4&&third)push=7;
+if(k===5)splash=.7;
+if(k===6){
+ if(u.king===1&&n===1){power*=2;fx='突襲'}
+ if(u.king===3){v.slow=b.time+3;fx='冰爪'}
+ if(u.king===4&&n%2===0){splash=.75;fx='熔岩爆裂'}
+ if((u.king===0||u.king===2)&&third){push=8;splash=u.king===2?.6:0;fx='震地'}
+}
+}else{
+if(id===1&&n===1||third&&id===2)power*=2;
+if(id===6&&third)power*=2.5;
+if(id===5)splash=.5;
+if(id===8&&third)splash=.8;
+if(id===10&&third)splash=1;
+if(id===9)v.slow=b.time+3;
+if(id===12&&third)push=6;
+if(id===11||id===3&&third)u.hp=Math.min(u.max,u.hp+(id===11?u.atk*.25:22));
+if(id===7&&third){let a=b.units.filter(w=>w.side===1&&w.hp>0).sort((l,r)=>l.hp/l.max-r.hp/r.max)[0];if(a)a.hp=Math.min(a.max,a.hp+45)}
+if(id>=13){
+let heal=0,trigger=false;
+if(id===13&&n===1){power*=2;trigger=true}
+if(id===14&&third)u.hp=Math.min(u.max,u.hp+25);
+if((id===15||id===27)&&third)push=6;
+if(id===16&&third){let a=b.units.filter(w=>w.side===1&&w.hp>0).sort((l,r)=>l.hp/l.max-r.hp/r.max)[0];if(a)a.hp=Math.min(a.max,a.hp+38)}
+if(id===17&&third)splash=.65;
+if(id===18||id===25&&third)v.slow=b.time+3;
+if(id===19&&n%2===0){power*=1.6;trigger=true}
+if(id===21&&n%4===0)heal=18;
+if(id===22)splash=.45;
+if(id===23&&third)power*=2.2;
+if(id===24&&third)heal=28;
+if(id===25&&third)splash=.65;
+if(id===26&&n%2===0){power*=2;trigger=true}
+if(id===28&&n%2===0){splash=1;trigger=true}
+if(id===29&&third)heal=35;
+if(id===30&&third)power*=3;
+if(id===31){splash=.6;u.hp=Math.min(u.max,u.hp+u.atk*.3)}
+if(id===32&&third){heal=55;splash=.4;push=7}
+if(heal)for(let ally of b.units)if(ally.side===1&&ally.hp>0)ally.hp=Math.min(ally.max,ally.hp+heal);
+if(trigger||heal||third&&![13,19,20,21,26,28].includes(id))fx=tales[id][1]
+}else if(third||n===1&&id===1)fx=tales[id][1]}
+const pos=v.x;
+for(let w of b.units)if(w.side!==u.side&&w.hp>0&&(w===v||splash&&Math.abs(w.x-pos)<=10)){
+w.hp-=power*(w===v?1:splash)*(w.id===20?.70:w.id===27?.65:w.id===29?.75:w.id===0?.75:w.id===4?.6:w.kind===4?.55:1);
+if(!w.manager)w.x=clamp(w.x+push*u.side,9,91)}
+collapse(b);if(fx){u.fx=fx;u.until=b.time+.48}}
+function tickBattle(dt){let b=battle;if(!b)return;if(b.drill)return drillTick(b,dt);
+ if(b.reinforce){
+ b.time+=dt;b.supply=Math.min(b.cap,b.supply+b.rate*dt);for(const k in b.cool)b.cool[k]=Math.max(0,b.cool[k]-dt);return}
+ collapse(b);if(manager(b)&&b.time+dt>=b.nextKing){summonKing(b,b.count%kings.length);b.nextKing+=14}
+ if(s.tut>=5&&s.tut<=7){b.supply=Math.min(b.cap,b.supply+b.rate*dt);for(let key in b.cool)b.cool[key]=Math.max(0,b.cool[key]-dt);if(!b.units.some(u=>u.side===-1)){enemySpawn(b);b.units.at(-1).x=73}return}b.time+=dt;b.supply=Math.min(b.cap,b.supply+b.rate*dt);b.missile=Math.max(0,b.missile-dt);Object.keys(b.cool).forEach(k=>b.cool[k]=Math.max(0,b.cool[k]-dt));b.spawn-=dt;if(b.spawn<=0){enemySpawn(b);b.spawn=Math.max(2.0,5-b.m*.7)}
+for(let u of b.units){if(b.reinforce)break;if(u.hp<=0||u.manager||u.land>b.time)continue;u.cd-=dt;let foes=b.units.filter(v=>v.side!==u.side&&v.hp>0&&Math.abs(v.x-u.x)<=u.range+1).sort((a,c)=>Math.abs(a.x-u.x)-Math.abs(c.x-u.x));let target=foes[0];let edge=u.side===1?91:9;u.attack=!!target||Math.abs(u.x-edge)<1;if(target){if(u.cd<=0){strike(u,target,foes,b);u.cd=u.delay||.85}}else if(Math.abs(u.x-edge)<1){if(u.cd<=0){if(u.side===1)siege(b,u.atk);else b.home-=u.atk;u.cd=.9}}else{u.x=clamp(u.x+u.side*u.speed*dt*(u.slow>b.time?.45:1),9,91)}}b.units=b.units.filter(u=>u.hp>0);if(b.enemy<=0)endBattle(true);else if(b.home<=0)endBattle(false)}
+function renderCombat(){if(!battle)return;let b=battle;$('missile').hidden=$('supplyUpgrade').hidden=!!b.drill;$('homeHP').textContent=fmt(Math.max(0,b.home));$('enemyHP').textContent=fmt(Math.max(0,b.enemy));$('homeBar').style.width=clamp(b.home/b.maxHome*100,0,100)+'%';$('enemyBar').style.width=clamp(b.enemy/b.hp*100,0,100)+'%';$('battleTitle').textContent=b.name+' · '+Math.floor(b.time)+' 秒';$('supply').textContent=fmt(b.supply)+' / '+b.cap;$('supplyBar').style.width=(b.supply/b.cap*100)+'%';$('supplyRate').textContent='Lv.'+b.lvl+'　+'+b.rate+'/秒';const gap=Math.ceil(b.cap*.2)-Math.floor(b.supply);$('supplyUpgrade').textContent=gap>0?'還差 '+gap+' 補給':'升級補給 '+Math.ceil(b.cap*.2)+'⚡';$('supplyUpgrade').disabled=!!b.reinforce||gap>0||s.tut===5||s.tut===7;$('missile').textContent=b.missile>0?'🍕 '+Math.ceil(b.missile)+'秒':'🍕 飛彈 25⚡';$('missile').disabled=!!b.reinforce||b.missile>0||b.supply<25;bossHUD(b);$('units').innerHTML=b.units.map((u,i)=>{const f=u.land>b.time?(u.land-b.time)/.55:0;return '<div class="unit '+(u.side===-1?'bad ':'')+(u.boss?'boss ':'')+(u.manager?'chief ':'')+(f?'air ':'')+(u.attack?'att':'')+'" style="left:'+(f?u.x+(u.origin-u.x)*f*f:u.x)+'%;bottom:'+(u.manager?91:45+(i%3)*7+35*Math.sin(Math.PI*f))+'px"><div class="mini"><i style="width:'+(u.hp/u.max*100)+'%"></i></div>'+soldier(u,b,i)+(u.side<0?'<sup>'+(u.manager?'🔮':u.boss?kings[u.king][1]:mice[u.kind][0])+'</sup>':'')+(u.until>b.time?'<i class="fx">'+u.fx+'</i>':'')+'</div>'}).join('');for(const id of s.team){$('call'+id).disabled=!!b.drill&&(id!==12||!!b.sent);const cd=b.cool[id]||0,need=Math.ceil(unitStats(id).cost-b.supply);$('call'+id).classList.toggle('wait',cd>0||need>0);$('cd'+id).textContent=b.drill?(id!==12?'待命':b.sent?'已出陣':'點我出陣'):cd>0?'冷卻 '+cd.toFixed(1)+'s':need>0?'缺 '+need+'⚡':'可出陣'}}
+function endBattle(win){let b=battle;if(!b)return;battle=null;if(!win&&s.tut<12){s.tut=4;save()}if(win&&s.tut<12){if(!s.cleared.includes(0))s.cleared.push(0);save();modal('<h2>守住披薩店了！</h2><p>首勝獎勵將在教學完成後一起發放。現在可以免費升級一名勇士。</p><button class="btn gold" onclick="closeModal();tab(\'heroes\')">培養勇士</button>','result');renderStages();renderTutorial();return}if(win){let first=!s.cleared.includes(b.i),gold=(first?150:50)+b.i*(first?60:20),train=(first?160:55)+b.i*(first?80:25),stock=(first?10:3)+b.i,rare=first?3+Math.floor(b.i/2):1,gems=first?20:3;s.gold+=gold;s.training+=train;s.stock+=stock;s.rare+=rare;s.gems+=gems;if(first)s.cleared.push(b.i);let drop='';if(Math.random()<(first?.5:.15)){let id=[2,3][Math.floor(Math.random()*2)];if(!s.owned[id]){s.owned[id]=1;drop='<div class="loot">'+pic(id)+' '+heroData[id][0]+'</div>'}else{s.training+=25;drop='<div class="loot">重複角色 +25勇士金</div>'}}save();modal('<div style="font-size:72px">🏆</div><h2>'+(first?'首次通關 · 額外獎勵':'再次通關 · 一般獎勵')+'</h2><p>奪回糧食，成功擊退鼠鼠軍團。</p><div class="resultgrid"><div class="loot">🪙 +'+gold+'</div><div class="loot">🔧 +'+train+'</div><div class="loot">🌾 +'+stock+'</div><div class="loot">🍄 +'+rare+'</div><div class="loot">💎 +'+gems+'</div>'+drop+'</div><p></p><button class="btn gold" onclick="closeModal();tab(\'heroes\')">培養勇士</button> <button class="btn" onclick="closeModal();tab(\'battle\')">返回關卡</button>','result')}else modal('<div style="font-size:60px">🐭</div><h2>遠征失敗</h2><p>別氣餒！可以升級勇士和補給，再次挑戰。</p><button class="btn" onclick="closeModal();tab(\'battle\')">返回關卡</button>','result');renderStages();resources();renderTutorial()}
+function retreat(){if(battle?.drill)return;if(!battle)return;if(s.tut<12){if(confirm('重新練習戰鬥？教學戰鬥不消耗食材。')){battle=null;s.tut=4;save();resources();renderStages();renderTutorial()}return}if(confirm('確定撤退？入場食材不退回。')){battle=null;renderStages();renderTutorial();toast('已撤退')}}
+let rankFilter=0;
+const tales=[
+['牠把店裡第一只烤盤做成了盾牌。','烤盤格擋','受到攻擊時減傷 25%'],
+['從前替山谷居民送信，從沒遲到過。','先鋒突刺','首次命中造成雙倍傷害'],
+['在蘋果園練箭時，牠只射落熟透的果子。','雙羽箭','每三擊追加一箭'],
+['牠堅信打完架要先吃飽。','熱湯補給','每三擊回復自身 22 點生命'],
+['牠穿著爺爺傳下來的黑鐵盔甲。','黑鐵壁壘','受到攻擊時減傷 40%'],
+['牠學會的第一道魔法是替烤箱生火。','爆焰火球','波及目標附近敵人，造成 50% 傷害'],
+['森林裡只有風知道牠穿過哪條小徑。','疾風斬','每三擊造成 2.5 倍傷害'],
+['牠從古樹下帶回一盞不滅的燈。','暖光祈願','每三擊為最虛弱的友軍回復 45 點生命'],
+['雷雨夜，牠在山巔接住一道閃電。','落雷斬','每三擊對目標周圍追加 80% 傷害'],
+['牠守護著雪山上最後一座冰泉。','寒冰吐息','攻擊使敵人緩速 3 秒'],
+['牠放下王座，只為守住大家的晚餐。','王者星爆','每三擊對目標周圍追加等量傷害'],
+['每當月亮消失，牠就會出現在迷路的旅人身旁。','月影汲取','每擊回復自身攻擊力的 25%'],
+['一根竹竿和一條圍巾陪牠走遍村莊。','長槍突進','每三擊擊退目標']]
+const extra=[
+['麥穗巡守','🌾','麥芒突刺',0,115,19,19,8,'牠每晚巡過麥田，總會替迷路的人留一盞燈。','首擊造成雙倍傷害'],
+['石窯學徒','🧱','餘火拳',0,140,18,21,7,'替師傅看了三年爐火，牠終於敢徒手拿起熱鍋。','每三擊回復 25 生命'],
+['紙鳶信使','🪁','順風剪',0,75,20,18,14,'牠用風箏傳遞訂單，偶爾還能送上一片熱披薩。','每三擊擊退目標'],
+['薄荷藥師','🌿','清涼葉',1,120,30,34,16,'山路上的傷兵都認得牠藥箱裡的薄荷味。','每三擊治療最虛弱的友軍 38 點'],
+['銅鐘衛士','🔔','鐘鳴震波',1,235,26,35,7,'牠曾敲響警鐘，讓全村趕在洪水前撤離。','每三擊波及附近敵人，造成 65% 傷害'],
+['蜂蜜獵手','🍯','黏蜜彈',1,98,35,32,18,'牠和蜂后約好，蜂蜜一半做甜點，一半守家園。','每擊降低目標移速 3 秒'],
+['竹林劍客','🎋','折竹連斬',1,130,37,34,8,'牠練劍時從不砍斷竹枝，只削落枯葉。','每兩擊造成 1.6 倍傷害'],
+['琥珀盾貓','🟠','琥珀甲',2,310,35,48,7,'牠的盾牌封著一朵故鄉的花。','受到攻擊減傷 30%'],
+['潮汐樂手','🐚','潮音回響',2,144,46,44,18,'牠把海浪裝進貝殼，在森林裡唱給旅人聽。','每四擊治療全隊 18 點'],
+['煙火工匠','🧨','煙花連爆',2,105,53,49,20,'慶典那晚，牠用最後一束煙火嚇退了鼠群。','每擊波及附近敵人，造成 45% 傷害'],
+['夜行鏢客','🪃','回旋刃',2,150,48,43,15,'牠丟失過一百把飛刀，才做出會回來的那一把。','每三擊造成 2.2 倍傷害'],
+['晨曦統領','🌅','破曉號令',3,330,67,66,9,'天亮前第一個舉起旗幟的，總是這位老隊長。','每三擊治療全隊 28 點'],
+['雪嶺弓手','🏔️','雪崩箭',3,185,79,63,22,'牠曾用一箭切斷冰柱，救回整支商隊。','每三擊緩速目標並波及附近敵人'],
+['赤焰拳師','🥊','爐心連拳',3,265,71,62,7,'牠習慣在揉麵時練拳，做出來的餅皮格外有嚼勁。','每兩擊造成雙倍傷害'],
+['金沙守門人','⏳','流沙壁壘',3,418,47,69,8,'沙城最後一扇門由牠守了整整七年。','減傷 35%，每三擊擊退目標'],
+['星河航海士','🧭','星圖砲擊',4,250,113,83,22,'牠憑著倒映在湯裡的星光找到了回家的航線。','每兩擊對附近敵人追加等量傷害'],
+['翡翠聖騎','💚','翠光庇護',4,488,82,86,9,'牠立誓守護每一個背著空飯盒的孩子。','減傷 25%，每三擊治療全隊 35 點'],
+['緋紅舞者','🌹','玫瑰幻舞',4,275,122,81,10,'牠的第一雙舞鞋是店員用舊圍裙縫的。','每三擊造成三倍傷害'],
+['日蝕旅貓','🌘','日蝕輪迴',5,390,153,96,19,'只在日蝕現身的旅人，記得每一位店主的名字。','每擊吸收 30% 攻擊力並造成 60% 濺射'],
+['時空織夢師','🧶','星紗結界',5,530,125,99,17,'傳說披薩店的傳承魔法就藏在牠編織的夢裡。','每三擊治療全隊 55 點並震退周圍敵人']]
+for(const a of extra){heroData.push([...a.slice(0,7),1]);tales.push([a[8],a[2],a[9]])}
+function renderHeroes(){$('ranks').innerHTML=rarity.map((r,i)=>'<button style="--tone:'+colors[i]+'" class="'+(rankFilter===i?'selected':'')+'" onclick="rankFilter='+i+';renderHeroes()">'+r+' '+heroData.filter((h,j)=>h[3]===i&&s.owned[j]).length+'</button>').join('');$('heroGrid').innerHTML=heroData.map((h,id)=>{if(!s.owned[id]||h[3]!==rankFilter)return "";let lv=s.owned[id],u=unitStats(id),cost=35+((lv||1)-1)*15;return '<div class="card" style="border-color:'+colors[h[3]]+'"><span class="rarity" style="background:'+colors[h[3]]+'">'+rarity[h[3]]+'</span><div class="big" style="margin-top:8px;filter:'+(lv?'none':'grayscale(1) opacity(.45)')+'">'+pic(id)+(lv>=10?'✨':'')+(lv>=20?'🛡️':'')+(lv>=30?'👑':'')+(lv>=40?'🌟':'')+(lv>=50?'💠':'')+'</div><h3>'+h[0]+'</h3><p>'+tales[id][0]+'</p><p><strong>'+tales[id][1]+'</strong> · '+tales[id][2]+'</p><p>'+h[2]+'　｜　⚡'+h[6]+'</p>'+(lv?'<p>Lv.'+lv+' · ❤️ '+fmt(u.hp)+' · ⚔️ '+fmt(u.atk)+'</p><button class="btn gold" '+(lv>=50||s.tut!==8&&(s.tut<12||s.training<cost)?'disabled':'')+' onclick="level('+id+')">'+(lv>=50?'已滿級':s.tut===8?'免費升級':s.tut<12?'教學中':s.training<cost?'還差 '+(cost-s.training)+' 勇士金':'升級 🔧 '+cost)+'</button><button class="btn light" id="join'+id+'" onclick="team('+id+')">'+(s.team.includes(id)?'✓ 已編入（移除）':'編入隊伍')+'</button>':'<p>尚未取得 · '+(h[7]?'扭蛋限定':'戰鬥掉落')+'</p>')+'</div>'}).join('')||'<p class="empty">你還沒有這個等級的勇士。</p>'}
+function level(id){if(s.tut<12&&(battle||s.tut!==8||!s.cleared.includes(0)))return toast("請照上方教學操作");let lv=s.owned[id];if(!lv||lv>=50)return;let cost=35+(lv-1)*15;if(s.tut===12){if(s.training<cost)return toast('勇士金不足');s.training-=cost;}s.owned[id]++;step(8);save();resources();renderHeroes();toast(s.owned[id]%10===0?'✨ 外觀強化！':'升級成功')}
+function team(id){if(s.tut===10){
+ if(id!==12||!s.owned[12])return toast('請編入剛取得的流浪槍兵');
+ if(!s.team.includes(id)){if(s.team.length>=5)s.team.pop();s.team.push(id)}
+ step(10);renderHeroes();toast('已編入！請按「出征」練習派兵');return
+}if(s.tut<12)return toast("教學結束後即可調整隊伍");if(!s.owned[id])return;if(s.team.includes(id)){if(s.team.length===1)return toast('至少保留一名勇士');s.team=s.team.filter(x=>x!==id)}else{if(s.team.length>=5)return toast('隊伍最多5名');s.team.push(id)}save();renderHeroes()}
+function rollSource(){
+ const key='meow-opening-rolls-v1';
+ try{
+ let a=JSON.parse(localStorage.getItem(key)||'null');
+ if(!Array.isArray(a)||a.length!==6||!a.every(v=>Number.isFinite(v)&&v>=0&&v<1)){a=Array.from({length:6},()=>Math.random());localStorage.setItem(key,JSON.stringify(a))}
+ return a
+ }catch{return Array.from({length:6},()=>Math.random())}
+}
+const opening=rollSource();
+function draw(n){
+ if(s.tut<9||s.tut===10||s.tut===11||![1,10].includes(n))return;
+ const demo=s.tut===9,results=[];
+ if(demo){
+ if(n!==1)return;
+ s.owned[12]??=1;results.push([12,false]);
+ 
+ step(9)
+ }else{
+ if(s.gems<n*10)return toast('扭蛋石不足');
+ s.gems-=n*10;
+ for(let k=0;k<n;k++){
+ const pos=s.rolls??3;
+ const random=i=>pos<3?opening[2*pos+i]:Math.random();
+ const r=random(0)*100;
+ let rank=r<52?0:r<77?1:r<90?2:r<97?3:r<99.7?4:5;
+ if(n===10&&k===9&&!results.some(([j])=>heroData[j][3]===3))rank=3;
+ if(++s.pity>=30&&rank<3)rank=3;
+ if(rank>=3)s.pity=0;
+ const pool=heroData.map((h,i)=>i).filter(i=>heroData[i][3]===rank&&heroData[i][7]);
+ const id=pool[Math.floor(random(1)*pool.length)],dup=!!s.owned[id];
+ if(dup)s.training+=30+rank*15;else s.owned[id]=1;
+ s.rolls=pos+1;results.push([id,dup])
+ }}
+ save();resources();renderGacha();
+ $('gachaResults').innerHTML=results.map(([id,d])=>{let h=heroData[id];return '<div class="card" style="border-color:'+colors[h[3]]+'"><span class="rarity" style="background:'+colors[h[3]]+'">'+rarity[h[3]]+'</span><div class="big">'+pic(id)+'</div><h3>'+h[0]+'</h3><p>'+(d?'重複 · 勇士金 +'+(30+h[3]*15):'新勇士加入！')+'</p></div>'}).join('');
+ if(demo)modal('<h2>流浪槍兵加入了！</h2><p>先把牠編入隊伍，接著在免費演練中派牠上場。</p><button class="btn gold" onclick="closeModal();tab(\'heroes\')">前往勇士編成</button>','recruit');
+ return results
+}
+function renderGacha(){
+ const demo=s.tut===9;
+ $('single').textContent=demo?'免費教學召喚':'💎 10　單抽';
+ $('ten').hidden=demo;$('rates').hidden=demo;
+ $('pityText').textContent=demo?'教學角色固定，不花扭蛋石，也不計入保底。':'每次十連至少 1 隻神話。前三抽在此瀏覽器固定，重設遊戲不會改變。連續 30 抽必有神話以上（目前 '+s.pity+'／30）。'
+}
+const upgrades=[['tables','🪑','追加餐桌',6,()=>80+(s.tables-2)*70,'增加同時接待的顧客'],['oven','🔥','魔法烤箱',8,()=>80+s.oven*45,'減少烤製時間'],['helper','👩‍🍳','小幫手',6,()=>110+s.helper*55,'首次聘請一名小幫手，之後提升走速與製作速度']];
+function renderUpgrades(){$('upgradeGrid').innerHTML=upgrades.map(([key,icon,name,max,cost,desc])=>'<div class="card"><div class="big">'+(key==='helper'?pic(34):icon)+'</div><h3>'+name+'</h3><p>目前 '+s[key]+' / '+max+'</p><p>'+(key==='helper'?(s.helper?'已聘 1 名 · 走速 '+(59+7*s.helper)+' px/秒 · 製作速度 +'+((s.helper-1)*16)+'%':'尚未聘請'):'')+'</p><p>'+desc+'</p><button class="btn gold" '+(s[key]>=max||s.tut<12||(!(key==='helper'&&s.rehire)&&s.gold<cost())?'disabled':'')+' onclick="upgrade(\''+key+'\')">'+(s[key]>=max?'已滿級':s.tut<12?'教學後開放':key==='helper'&&s.rehire?'免費復聘 Lv.'+s.rehire:s.gold<cost()?'還差 '+(cost()-s.gold)+' 店金':(key==='helper'&&!s.helper?'聘請 🪙 ':'升級 🪙 ')+cost())+'</button></div>').join('');let next=unlocked()+1;
+ if(cookingLesson()&&!s.cookStep){$('recipeBtn').disabled=false;$('recipeBtn').textContent='🧀 免費研發起司披薩';return}
+ $('recipeBtn').disabled=next>=menu.length||s.rare<3;$('recipeBtn').textContent=next>=menu.length?'全部口味已研發':'研發 '+dish(next)+'披薩 · '+menu[next][3]+(s.rare<3?'（還差 '+(3-s.rare)+' 稀有食材）':'（3 稀有食材）')}
+function upgrade(key){if(s.tut<12)return;if(key==='helper'&&s.rehire&&!s.helper){s.helper=s.rehire;s.rehire=0;helperOn=true;save();renderUpgrades();toast('已恢復原有小幫手等級');return}let item=upgrades.find(x=>x[0]===key);if(!item||s[key]>=item[3])return;let cost=item[4]();if(s.gold<cost)return toast('小店金幣不足');s.gold-=cost;s[key]++;if(key==='helper')helperOn=true;save();resources();renderUpgrades();toast('升級成功')}
+function resetGame(){if(practicing)return toast("練習模式無法刪除原存檔");if(confirm('確定清除所有進度並重新開始？')){practicing=true;localStorage.removeItem('meowMagicV1');location.reload()}}
+function render(){resources();if(current==='shop')renderShop();if(current==='battle'){renderStages();if(battle)renderCombat()}if(current==='heroes')renderHeroes();if(current==='gacha')renderGacha();if(current==='upgrades')renderUpgrades()}
+let lit=null,guideKey='';
+function guideTarget(){
+ if(!s.intro||guidanceDone()||modalType==='story')return null;
+ const find=q=>document.querySelector(q);
+ if(modalType)return find('#modal button[onclick^="startBattle"]')||find('#modal button:not([hidden]):not(:disabled)');
+ if(current==='shop'&&player.job!==null)return null;
+ switch(s.tut){
+ case 0:return !baking?$('oven'):null;
+ case 1:return ready>0?$('counter'):null;
+ case 2:return hand?find('#tables .guest')?.closest('button'):$('counter');
+ case 3:if(cookingLesson()){
+ if(!s.cookStep)return current==='upgrades'?$('recipeBtn'):find('[data-tab="upgrades"]');
+ if(s.cookStep===1)return $('taste1');
+ return baking?null:$('oven')
+ }
+ return find('[data-tab="battle"]');
+ case 4:return find('#stages button:not(:disabled)');
+ case 6:return battle&&battle.supply>=Math.ceil(battle.cap*.2)?$('supplyUpgrade'):null;
+ case 7:return battle&&battle.supply>=25&&battle.missile<=0?$('missile'):null;
+ case 10:return current==='heroes'?(rankFilter===0?$('join12'):find('#ranks button')):find('[data-tab="heroes"]');
+ case 11:return battle?(battle.sent?null:$('call12')):find('[data-tab="battle"]');
+ case 9:return current==='gacha'?$('single'):find('[data-tab="gacha"]');
+ case 8:if(battle?.reinforce){let id=s.team.find(j=>!(battle.cool[j]>0)&&battle.supply>=unitStats(j).cost);return id===undefined?null:$('call'+id)}if(battle)return null;return current==='heroes'?(find('#heroGrid .btn.gold:not(:disabled)')||find('#ranks button')):find('[data-tab="heroes"]');
+ case 5:if(battle){
+ const id=s.team.find(i=>!(battle.cool[i]>0)&&battle.supply>=unitStats(i).cost);
+ if(id!==undefined)return $('call'+id);
+ }
+ }
+ return null
+}
+function pointGuide(){
+ const mark=$('handGuide'),el=guideTarget();
+ if(lit!==el){lit?.classList.remove('lessonFocus');lit=el;lit?.classList.add('lessonFocus')}
+ if(!el||el.disabled||el.hidden||!el.getClientRects().length){mark.hidden=true;return}
+ const key=[s.tut,current,modalType,battle?'fight':'',window.innerWidth,window.innerHeight].join('/');
+ let r=el.getBoundingClientRect();
+ if(key!==guideKey){
+ guideKey=key;
+ if(r.top<12||r.bottom>window.innerHeight-12||r.left<0||r.right>window.innerWidth){
+ el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});r=el.getBoundingClientRect()
+ }}
+ if(r.bottom<0||r.top>window.innerHeight){mark.hidden=true;return}
+ const down=r.top>=66||r.bottom+66>window.innerHeight;
+ mark.hidden=false;
+ mark.style.left=clamp(r.left+r.width/2,26,window.innerWidth-26)+'px';
+ mark.style.top=(down?r.top+5:r.bottom-5)+'px';
+ if(mark.dataset.side!==(down?'above':'below')){
+ mark.dataset.side=down?'above':'below';mark.textContent=down?'👇':'☝️'
+ }
+}
+
+function loop(now){let dt=Math.min((now-last)/1000,.25);last=now;if(!modalType){if(current==='shop'){if(baking>0){baking-=dt;if(baking<=0){baking=0;rack.push(ovenDish);ready++;if(cookingLesson()&&s.cookStep===2&&ovenDish===1){s.cookStep=3;save();renderShop();renderTutorial();toast('起司披薩出爐！可以出征了。')}}}spawnWait-=dt;if(spawnWait<=0&&s.tut!==3){addGuest();spawnWait=s.tut<3?8:Math.max(4,10-(s.tables-2))}for(let i=0;i<guests.length;i++){let g=guests[i];if(g&&s.tut>=12){g.time-=dt;if(g.time<=0){guests[i]=null;toast('有顧客等太久離開了')}}}moveChef(dt);walk(dt)}if(battle)tickBattle(dt)}uiTime+=dt;if(uiTime>=.16){uiTime=0;if(current==='shop')renderShop();if(battle)renderCombat()}pointGuide();requestAnimationFrame(loop)}
+if(!Number.isInteger(s.tut)||s.tut<0||s.tut>12)s.tut=0;
+if(s.sawMovie)s.intro=true;
+if(s.tut>=5&&s.tut<=8){
+ if(s.lessonBattle?.i===0){battle=s.lessonBattle;mountTeam()}
+ else if(s.tut<8||!s.cleared.includes(0))s.tut=4
+}
+
+
+if(s.tut===3&&s.cookStep===3){ready=1;rack=[1]}if(s.tut===1){ready=1;rack=[0]}if(s.tut===2){hand=1;bag=[0]}
+
+addGuest();tab(battle||s.tut===4?'battle':s.tut===8||s.tut===10||s.tut===11?'heroes':s.tut===9?'gacha':'shop');if(!s.sawMovie)replay();else {renderTutorial();if(s.tut===12&&!s.guide031)guideMenu()}s.guide031=true;save();requestAnimationFrame(loop);window.addEventListener('pagehide',save);
+</script></body></html>
